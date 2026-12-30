@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대기업 성과급 계산기</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="연봉만 넣으면 대기업 28곳의 성과급을 비교해요. 예상치가 섞여 있어요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="대기업 성과급 계산기">
+<meta property="og:description" content="연봉만 넣으면 대기업 28곳의 성과급을 비교해요. 예상치가 섞여 있어요.">
+<meta property="og:url" content="https://dextermanman.github.io/bonus-calc/">
+<meta property="og:image" content="https://dextermanman.github.io/bonus-calc/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#bcd7ee;--ink:#17233f;--soft:#51607e;--window:#ffd23f;--brick:#c93a22;--paper:#fff;--line:#d5deea;--wash:#eef3f9;
+--sign:var(--body);--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);word-break:keep-all;-webkit-text-size-adjust:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2f6fdb;outline-offset:2px}
+[hidden]{display:none!important}
+
+.sky{padding-top:28px}
+h1{font:600 clamp(24px,3.4vw,36px)/1.35 var(--sign);margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .22em}
+h1 input{font:inherit;width:4.1em;text-align:center;border:0;border-bottom:2px solid var(--ink);background:var(--wash);border-radius:6px 6px 0 0;padding:0 .1em;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.tune{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-top:16px}
+.tune input[type=range]{width:min(340px,100%);accent-color:var(--ink);height:28px}
+.tune label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
+.tune input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.piles{list-style:none;margin:26px 0 0;padding:0}
+.piles li{border-top:1px solid var(--line)}
+.pile{appearance:none;border:0;background:none;width:100%;padding:11px 14px;display:grid;grid-template-columns:270px minmax(0,1fr) 210px;gap:4px 24px;align-items:center;text-align:left;cursor:pointer}
+.pile:hover{background:#f6f8fb}
+.pile[aria-pressed=true]{background:var(--wash)}
+.pile .who{font-weight:600;font-size:16px;line-height:1.4}
+.pile .who small{font-weight:400;font-size:14px;color:var(--soft);margin-left:6px}
+.pile .bar{height:6px;border-radius:3px;background:#a9b8d2;min-width:2px;display:block}
+.pile[aria-pressed=true] .bar{background:var(--ink)}
+.pile .much{text-align:right;font-weight:600;font-size:17px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pile .much small{font-weight:400;font-size:14px;color:var(--soft);margin-right:12px}
+.under{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:16px 0 0;border-top:1px solid var(--line)}
+.under p{margin:0;max-width:74ch;color:var(--soft);font-size:15px}
+.under button{border:1px solid #8795b0;background:none;border-radius:6px;min-height:44px;padding:6px 16px;cursor:pointer;font-weight:600}
+.under button:hover{background:var(--wash)}
+.choose{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-top:20px}
+.choose .field{width:210px}
+.choose p{margin:0;line-height:46px;font-size:18px}.choose p b{white-space:nowrap}.choose p b{font:600 27px/1 var(--sign);margin:0 8px 0 4px}.choose p b:last-child{color:#a32a14}
+.choose>button,.chips button{border:1px solid #8795b0;background:none;border-radius:6px;min-height:46px;padding:6px 14px;cursor:pointer;font-weight:600}
+.choose>button:hover,.chips button:hover{background:var(--wash)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips small{width:100%;font-size:14px}.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.nojs{background:#fff;border:2px solid var(--brick);border-radius:6px;padding:14px 18px;margin:18px 0 0;font-weight:600}
+.tabs{display:flex;gap:24px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:3px solid transparent;background:none;padding:10px 2px;min-height:46px;cursor:pointer;font-weight:500;color:var(--soft);margin-bottom:-1px}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+body:not(.list) .only-list,body:not(.calc) .only-calc,body:not(.duel) .only-duel{display:none!important}
+.calc .sky{padding-bottom:30px}
+h1 input.pct{width:3.3em}
+.kind{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 0;padding:0;border:0}
+.kind label{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer;font-weight:500}
+.kind input{width:20px;height:20px;accent-color:var(--ink)}
+.formula{font-weight:500;margin:0 0 4px}
+.alt{background:var(--wash);border-radius:8px;padding:14px 18px;margin:18px 0 0}
+.alt button{border:0;background:none;padding:4px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600}
+.quick{width:100%;border-collapse:collapse}
+.quick th,.quick td{padding:9px 0;border-bottom:1px solid var(--line);text-align:right;font-weight:400;font-variant-numeric:tabular-nums}
+.quick th:first-child{text-align:left;font-weight:600}.quick thead th{color:var(--soft);font-size:14px;border-bottom:2px solid var(--ink)}
+.quick tr.on{background:#fdeae6}
+
+main.wrap{padding-top:44px;padding-bottom:64px}
+.desk{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:start}
+.pick{display:grid;gap:18px}
+.field span{display:block;font-weight:500;margin-bottom:4px}
+.field small{display:block;color:var(--soft);font-size:14px;line-height:1.5;margin-top:4px}
+.box{display:flex;align-items:center;border:1px solid #a9b4c8;border-radius:6px;background:#fff;height:46px;padding:0 12px;gap:6px}
+.box input{border:0;width:100%;height:100%;text-align:right;background:none;font-weight:500;outline-offset:6px}
+.box em,.rate em{font-style:normal;color:var(--soft);white-space:nowrap}
+select{width:100%;height:46px;border:1px solid #a9b4c8;border-radius:6px;background:#fff;padding:0 10px;font-weight:500}
+
+.name{font:600 30px/1.2 var(--sign);margin:0}
+.total{display:flex;flex-wrap:wrap;gap:6px 48px;margin:14px 0 6px}
+.total p{margin:0}
+.total span{display:block;color:var(--soft)}
+.total strong{font:600 clamp(30px,4.4vw,44px)/1.15 var(--sign)}
+.total .net strong{color:var(--brick)}
+.gist{margin:0 0 22px;color:var(--soft)}
+.slip{width:100%;border-collapse:collapse}
+.slip th,.slip td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
+.slip thead th{color:var(--soft);font-size:14px;padding:6px 10px 6px 0;border-bottom:2px solid var(--ink)}
+.slip .won{text-align:right;padding-right:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.slip tbody th{font-weight:500}
+.slip small{display:block;color:var(--soft);font-size:14px;line-height:1.45}
+.slip tfoot td,.slip tfoot th{border:0;padding-top:8px;padding-bottom:0;color:var(--soft)}
+.slip tfoot tr:last-child>*{color:var(--ink);font-weight:600}
+.rate{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.rate input{width:76px;height:36px;border:1px solid #a9b4c8;border-radius:5px;text-align:right;padding:0 7px;font-weight:500;background:#fff}
+.st{display:inline-block;font-size:13px;font-weight:600;border-radius:3px;padding:1px 7px;line-height:1.5;white-space:nowrap}
+.st.f{background:#d8eedd;color:#14532b}.st.e{background:#ffe9a6;color:#5c4100}.st.l{background:#e2e7f0;color:#3a4763}.st.u{background:#dde8ff;color:#1d3f86}
+.reset{border:0;background:none;padding:8px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:500}
+.heads{background:var(--wash);border-radius:8px;padding:14px 18px;margin-top:18px}
+.heads p{margin:0}.heads p+p{margin-top:8px}
+
+h2{font:600 26px/1.3 var(--sign);margin:56px 0 6px}
+.lead{margin:0 0 14px;color:var(--soft)}
+.when{list-style:none;margin:0;padding:0}
+.when li{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px 1fr auto;gap:4px 16px}
+.when b{font-weight:600}.when .v{font-weight:600;white-space:nowrap}
+.tablebox{overflow-x:auto}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+details ul{margin:10px 0 4px;padding-left:20px}
+details li{margin:5px 0;max-width:78ch}
+a{color:#1d4fa8}
+.src{columns:2;column-gap:40px}
+.src li{break-inside:avoid}
+.acts{display:flex;flex-wrap:wrap;gap:4px 22px}
+.opts{border-top:2px solid var(--ink)}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 190px;gap:8px 28px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.opt h3{font:600 16px/1.5 var(--body);margin:0}
+.opt p{margin:2px 0 0;font-size:14px;line-height:1.55;color:var(--soft)}
+.opt .out{text-align:right;font-variant-numeric:tabular-nums}.opt .out b{display:block;font-weight:600;font-size:17px}.opt .out small{display:block;font-size:14px;color:var(--soft);line-height:1.5}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid #a9b4c8;background:#fff;border-radius:6px;min-height:42px;padding:4px 12px;cursor:pointer;font-weight:500}
+.seg button:hover{background:var(--wash)}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt .line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.opt .seg+.line,.opt .line+.line{margin-top:10px}
+.opt .line label{display:flex;align-items:center;gap:8px}
+.opt .line input:not([type=range]):not([type=checkbox]){width:120px;height:42px;border:1px solid #a9b4c8;border-radius:6px;text-align:right;padding:0 10px;font-weight:500;background:#fff}
+.opt input[type=range]{width:min(260px,100%);height:28px;accent-color:var(--ink)}.opt input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.sumline{background:var(--wash);border-radius:8px;padding:14px 18px;margin:18px 0 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin-top:22px}
+.duo section{display:grid;gap:14px;align-content:start}
+.duo h2{margin:0;font-size:20px}
+.vs{width:100%;border-collapse:collapse;margin-top:34px}
+.vs th,.vs td{padding:12px 0;border-bottom:1px solid var(--line);text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.vs th:first-child{text-align:left;font-weight:400;color:var(--soft)}.vs thead th{border-bottom:2px solid var(--ink);font-weight:600}.vs tr.key td,.vs tr.key th{font-weight:600;color:var(--ink);font-size:18px}
+.verdict{font-size:20px;font-weight:600;margin:26px 0 0}
+@media(max-width:860px){
+ .wrap{padding:0 18px}
+ .pile{grid-template-columns:1fr auto;padding:10px 8px}.pile .bars{grid-row:2;grid-column:1/-1}.pile .who small{display:block;margin:0}.pile .much small{display:block;margin:0}
+ .desk{grid-template-columns:1fr;gap:36px}.src{columns:1}
+ .when li{grid-template-columns:1fr auto}.opt{grid-template-columns:1fr!important;gap:10px!important}.opt .out{text-align:left!important}.duo{grid-template-columns:1fr!important}.when li b{grid-column:1/-1}
+}
+@media(max-width:560px){
+ .choose .field{width:100%}.choose p{line-height:1.7}
+ .slip thead{display:none}.slip tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:12px 0}
+ .slip td,.slip th{border:0;padding:0}.slip .how{grid-row:2;grid-column:1/-1;padding-top:8px}
+ .slip tfoot tr{border:0;padding:8px 0 0}.slip tfoot td:nth-child(2){display:none}
+ .slip tfoot td,.slip tfoot th{padding:0}
+}
+</style>
+</head>
+<body class="list">
+<header class="sky">
+  <div class="wrap">
+    <div class="tabs" role="group" aria-label="계산 방식"><button type="button" data-mode="list" aria-pressed="true">회사별 비교</button><button type="button" data-mode="calc" aria-pressed="false">직접 계산</button><button type="button" data-mode="duel" aria-pressed="false">두 회사 비교</button></div>
+    <div class="only-calc">
+      <h1><span>연봉</span><input id="cPay" type="text" inputmode="numeric" aria-label="연봉, 만원 단위"><span>만원에 지급률</span><input id="cRate" class="pct" type="text" inputmode="decimal" aria-label="지급률, 퍼센트"><span>%면 얼마?</span></h1>
+      <fieldset class="kind" aria-label="지급률 기준"><label><input type="radio" name="kind" value="m" checked> 월 기본급의 몇 % (현대차, LG, HD현대, 하이닉스 PS)</label><label><input type="radio" name="kind" value="y"> 연봉의 몇 % (삼성 OPI)</label></fieldset>
+    </div>
+    <h1 class="only-list"><span>연봉</span><input id="pay" type="text" inputmode="numeric" aria-label="연봉, 만원 단위" value="8,000"><span>만원이면 성과급은 얼마?</span></h1>
+    <div class="tune only-list">
+      <input id="payRange" type="range" min="3000" max="20000" step="100" value="8000" aria-label="연봉 조절">
+    </div>
+    <div class="choose only-list">
+      <label class="field"><span>회사</span><select id="co"></select></label>
+      <label class="field" id="divField"><span>사업부</span><select id="div"></select></label>
+      <p id="picked" aria-live="polite"></p><button type="button" id="goDetail">계산 내역</button><button type="button" id="goOpts">PSU·연금 넣기</button>
+    </div>
+    <div class="choose only-calc">
+      <label class="field"><span>회사 지급률 불러오기</span><select id="cCo"></select></label>
+      <label class="field" id="cDivField" hidden><span>사업부</span><select id="cDiv"></select></label>
+      <div class="chips" id="chips" role="group" aria-label="이 회사 지급률"></div>
+    </div>
+    <noscript><p class="nojs">지금 여신 미리보기에서는 계산 기능이 꺼져 있어서 회사를 고를 수 없어요. 파일을 Safari나 크롬으로 열어 주세요.</p></noscript>
+    <div class="only-duel"><h1>연봉과 성과급을 합치면 어디가 더 많을까?</h1><div class="duo" id="duo"></div></div>
+  </div>
+  <div class="wrap only-list">
+    <ul class="piles" id="piles" aria-label="회사별 성과급, 많은 순"></ul>
+    <div class="under"><button type="button" id="more"></button><p id="rankLead"></p></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="only-calc desk">
+    <section class="pick" aria-label="추가 조건">
+      <label class="field" id="cBaseField"><span>월 기본급</span><div class="box"><input id="cBase" type="text" inputmode="decimal"><em>만원</em></div><small id="cBaseHint"></small></label>
+      <label class="field"><span>정액으로 더 받는 돈</span><div class="box"><input id="cPlus" type="text" inputmode="numeric" value="0"><em>만원</em></div><small>‘400% + 1,270만원’처럼 뒤에 붙는 금액</small></label>
+      <label class="field"><span>부양가족 (본인 포함)</span><select id="cFam"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option></select></label>
+    </section>
+    <section aria-label="직접 계산 결과">
+      <p class="formula" id="cFormula"></p>
+      <div class="total" aria-live="polite"><p><span>세전</span><strong id="cGross"></strong></p><p class="net"><span>세금·보험료 뺀 뒤</span><strong id="cNet"></strong></p></div>
+      <p class="gist" id="cGist" style="margin:0"></p>
+      <p class="alt" id="cAlt"></p>
+      <h2 style="margin-top:36px">지급률이 달라지면</h2>
+      <table class="quick"><thead><tr><th>지급률</th><th>세전</th><th>세후</th></tr></thead><tbody id="cQuick"></tbody></table>
+    </section>
+  </div>
+  <div class="only-list">
+  <div class="desk">
+    <section class="pick" aria-label="내 조건">
+      <label class="field"><span>월 기본급</span><div class="box"><input id="base" type="text" inputmode="decimal"><em>만원</em></div>
+        <small id="baseHint"></small></label>
+      <label class="field"><span>그 밖에 받은 성과급</span><div class="box"><input id="extra" type="text" inputmode="numeric" value="0"><em>만원</em></div>
+        <small>개인 고과 가산금, 특별 격려금처럼 목록에 없는 돈</small></label>
+      <label class="field"><span>부양가족 (본인 포함)</span><select id="fam"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option></select></label>
+    </section>
+
+    <section aria-label="계산 결과">
+      <h2 class="name" id="name" style="margin:0"></h2>
+      <div class="total" aria-live="polite">
+        <p><span>세전</span><strong id="gross"></strong></p>
+        <p class="net"><span>세금·보험료 뺀 뒤</span><strong id="net"></strong></p>
+      </div>
+      <p class="gist" id="gist"></p>
+      <table class="slip"><thead><tr><th>항목</th><th>지급률은 고칠 수 있어요</th><th class="won">세전 금액</th></tr></thead>
+        <tbody id="rows"></tbody><tfoot id="foot"></tfoot></table>
+      <div class="acts"><button class="reset" id="copy" type="button">결과 글로 복사</button><button class="reset" id="reset" type="button" hidden>고친 지급률 되돌리기</button><button class="reset" id="wipe" type="button">입력값 모두 처음으로</button></div>
+      <div class="heads" id="heads"></div>
+      <h2 id="optsH" style="margin-top:44px">주식·연금까지 넣어 보기</h2>
+        <div class="opts" id="opts"></div>
+        <p class="sumline" id="sumline" hidden></p>
+        <h2 style="margin-top:44px">언제 받나</h2>
+      <ol class="when" id="when"></ol>
+    </section>
+  </div>
+
+
+  </div>
+  <div class="only-duel" id="vs" aria-live="polite"></div>
+  <h2>계산 기준과 출처</h2>
+  <p class="lead">뉴스와 공시를 모아 만든 참고용 계산기예요. 회사 공식 자료가 아니고, 실제 지급액은 다를 수 있어요. 넣은 값은 이 기기에만 저장돼요.</p>
+  <details open><summary>지급률 표시 읽는 법</summary><ul>
+    <li><span class="st f">확정</span> 회사 공지나 노사 타결로 정해진 2026년 지급률</li>
+    <li><span class="st e">예상</span> 아직 발표 전이라 실적 전망, 회사·노조 추산, 언론 예상으로 넣은 값</li>
+    <li><span class="st l">지난번</span> 올해 지급률이 안 나와서 가장 최근에 지급된 비율을 그대로 넣은 값</li>
+    <li><span class="st u">직접 입력</span> 내가 고친 값</li>
+  </ul></details>
+  <details><summary>이렇게 계산했어요</summary><ul>
+    <li>월 기본급은 연봉의 20분의 1로 잡았어요. 삼성과 SK하이닉스 보도에서 쓰는 환산 방식이고, 다른 회사는 실제와 다를 수 있으니 급여명세서의 기본급을 넣으면 더 정확해요.</li>
+    <li>SK하이닉스 PS는 2025년 실적분 지급률 2,964%(영업이익 47.2조원)를 기준으로 영업이익에 비례해 늘렸어요. 인원과 기준급 총액이 그대로라고 본 값이에요.</li>
+    <li>삼성전자 DS 특별경영성과급은 영업이익의 10.5%를 재원으로 두고 40%는 DS 7만 8천 명에게 똑같이, 60%는 메모리 2만 8천 명과 공통 조직 3만 명에게 1 대 0.7로 나눴어요. 언론이 쓴 인원 가정이고, 연봉 8,000만원을 평균으로 놓고 연봉에 비례시킨 건 이 계산기의 가정이에요. 영업이익이 200조원보다 적으면 0원이에요.</li>
+    <li>삼성전기, 삼성SDI, 삼성중공업 OPI는 증권사가 본 2026년 영업이익의 10%를 2025년 급여 총액으로 나눈 비율이에요. 모두 연봉에 비례해 똑같이 받는다고 본 값이라 사업부별로는 달라져요.</li>
+      <li>세후 금액은 성과급이 있을 때와 없을 때의 1년 세금 차이로 구했어요. 2027년 보험료율(국민연금 5%, 건강보험 3.595%, 장기요양은 건강보험료의 13.90%, 고용보험 1.0%)과 기본 소득세율을 쓰고, 공제는 본인·부양가족 기본공제와 근로소득세액공제만 넣었어요. 성과급을 모두 같은 해에 받는다고 본 값이라, 여러 해로 나뉘면 세금이 달라져요.</li>
+    <li>PSU는 받을 주식 수 × 판정 주가예요. 주가가 기준보다 20% 이상 오르면 0.5배, 40%면 1배, 60%면 1.3배, 80%면 1.7배, 100%면 2배를 줘요. 삼성전기와 삼성SDI는 세부 조건이 공개되지 않아 삼성전자와 같은 배수로 계산해요.</li>
+      <li>퇴직연금(DC) 적립분은 올해 근로소득에서 빼고, 퇴직할 때 근속연수를 반영한 퇴직소득세를 따로 계산해요. 기본 퇴직금(연봉의 12분의 1 × 근속연수)에 얹었을 때 늘어나는 세금만 셌고, 굴려서 번 돈은 넣지 않았어요.</li>
+      <li>주식은 2026년 12월 30일 종가로 계산했어요. 개인 고과, 근속, 휴직, 중도 입사는 반영하지 않았어요.</li>
+  </ul></details>
+  <details><summary>자료 출처 (2026년 12월 30일 확인)</summary><ul class="src" id="src"></ul></details>
+</main>
+
+<script>
+// 단위: 만원. t: m=월 기본급 %, y=연봉 %, w=정액, s=주식(주), ps=하이닉스 PS, sp=삼성 DS 특별경영성과급
+// st: f=확정 e=예상 l=지난번
+const M=(n,v,st,when,x)=>({t:'m',n,v,st,when,...x}),Y=(n,v,st,when,x)=>({t:'y',n,v,st,when,...x}),W=(n,v,st,when,x)=>({t:'w',n,v,st,when,...x}),S=(n,v,p,st,when)=>({t:'s',n,v,p,st,when,k:'주식'});
+const P26='2026년에 지급',J27='2027년 1월 말쯤',F27='2027년 1~2월쯤',D26='2026년 12월',D31='2026년 12월 31일';
+const tai=(a,b)=>[M('상반기 TAI',a,'f','2026년 7월'),M('하반기 TAI',b,'f',D26)];
+const DXn='OPI는 2026년 1월 지급률이에요. DX부문이 2·3분기 연속 적자를 내서 이번에는 더 낮아질 수 있어요. 위 OPI 칸에 낮은 숫자를 넣어 보세요.';
+const DSn='특별경영성과급은 전부 자사주로 받고 3분의 1만 바로 팔 수 있어요. 나머지는 1년, 2년 뒤에 풀려요.';
+const sam=(n,a,b,opi,st,o={})=>({n,items:[...tai(a,b),...(o.add||[]),Y('OPI',opi,st,J27,{max:50}),...(o.w?[{t:'sp',n:'DS 특별경영성과급',w:o.w,v:376,st:'e',when:'2027년 3월 말~4월 초',k:'주식'}]:[])],note:o.note||o.w?o.note||DSn:o.css?'CSS 사업팀은 특별경영성과급 대상에서 빠져요.':DXn});
+const one=(items,note)=>[{n:'',items,note}];
+const last=(n,p,note)=>({n,items:[M('경영성과급',p,'l',F27)],note});
+const LGn='2027년 초 지급률은 아직 발표 전이라 2026년 2월 지급률을 넣었어요.';
+const CO=[
+{id:'sec',n:'삼성전자',d:[
+ sam('메모리',100,100,50,'e',{w:'mem'}),sam('DS 공통 (연구소·TSP·SAIT 등)',100,100,50,'e',{w:'com'}),sam('파운드리·시스템LSI',75,75,50,'e',{w:'non'}),sam('CSS',100,100,50,'e',{css:1}),
+ sam('MX (스마트폰)',50,25,10,'e',{note:'회사가 아직 OPI를 발표하지 않았어요. MX는 2·3분기에 적자가 나서 지난번 50%보다 크게 줄 거라는 보도가 많고, 10%는 인베스트조선이 예로 든 숫자예요. 발표가 나면 위 칸을 고쳐 주세요.'}),sam('VD (TV)',50,25,12,'l'),sam('생활가전',25,12.5,12,'l'),sam('네트워크',50,62.5,12,'l'),
+ sam('의료기기',75,62.5,12,'l',{add:[W('일류화 도약 격려금',200,'f',D26)]}),sam('한국총괄',75,37.5,37,'l'),sam('경영지원',50,25,39,'l')]},
+{id:'skh',n:'SK하이닉스',d:one([M('상반기 PI',150,'f','2026년 7월'),M('하반기 PI',150,'e',F27),{t:'ps',n:'PS (초과이익분배금)',v:284.6,st:'e',when:'2027년 2월쯤'}],'PS는 기본으로 현금 50%, 주식 30%를 먼저 받고 나머지 20%는 1년 뒤와 2년 뒤에 주식으로 10%씩 받아요. 현금 몫도 원하면 주식으로 바꿀 수 있어요.')},
+{id:'hmc',n:'현대차',d:one([M('성과금',400,'f',P26),W('성과금 정액',1270,'f',P26),S('자사주',15,31.85,'f',P26),W('복지포인트',50,'f',P26,{k:'포인트'})],'2026년 임금협상 타결 기준이에요. 회사 이익이 아니라 매년 노사 협상으로 정해져요.')},
+{id:'kia',n:'기아',d:one([M('성과금·격려금',400,'f',P26),W('성과금·격려금 정액',1270,'f',P26),S('자사주',47,10.86,'f',P26),W('특별포인트',50,'f',P26,{k:'포인트'})],'특별포인트 50만원은 최대 생산·판매 목표 달성 기념분이에요. 못 받았다면 0으로 바꾸세요.')},
+{id:'mob',n:'현대모비스',d:one([M('성과급',400,'f',P26),W('성과급 정액',1320,'f',P26),S('주식',8,46.4,'f',P26),W('모멘트포인트',50,'f',P26,{k:'포인트'})],'2026년 임단협 타결 기준이에요.')},
+{id:'rot',n:'현대로템',d:one([M('성과급',400,'f',P26),W('성과급 정액',1550,'f',P26),S('주식',30,7.42,'f',P26),W('포인트',100,'f',P26,{k:'포인트'})],'2026년 9월 임단협 타결 기준이에요. 계열사 협상 결과를 모은 블로그 자료라 회사 공지와 한 번 맞춰 보세요.')},
+{id:'stl',n:'현대제철',d:one([M('성과급',300,'f',P26),W('현금',500,'f',P26),W('온누리상품권',30,'f',P26,{k:'포인트'})],'2026년 8월 임단협 타결 기준이에요.')},
+{id:'lge',n:'LG전자',d:[['VS (전장)',539],['ES 에어케어',445],['ES RAC',325],['ES SAC·공통',275],['ES 칠러',215],['HS 리빙솔루션',320],['HS 부품솔루션',225],['HS 공통',210],['HS 키친솔루션',200],['MS (TV·미디어)',47]].map(([n,p])=>last(n,p,LGn))},
+{id:'lgi',n:'LG이노텍',d:[['광학솔루션',523],['패키지솔루션',402],['모빌리티솔루션',325]].map(([n,p])=>last(n,p,LGn))},
+{id:'les',n:'LG에너지솔루션',d:[last('',75,LGn)]},
+{id:'lgd',n:'LG디스플레이',d:[last('',150,LGn)]},
+{id:'lgc',n:'LG화학',d:[last('',0,'2025년 실적분 경영성과급은 지급되지 않았어요. 이번 지급률이 나오면 위 칸에 넣어 보세요.')]},
+{id:'lgu',n:'LG유플러스',d:[last('',429,LGn)]},
+{id:'sdc',n:'삼성디스플레이',d:[['중소형',100,100],['대형',75,75]].map(([n,a,b])=>({n,items:[...tai(a,b),Y('OPI',36,'l',J27,{max:50})],note:'OPI는 2026년 1월 지급률 36%를 넣었어요. 이번 지급률은 아직 발표 전이에요.'}))},
+{id:'sem',n:'삼성전기',d:one([...tai(100,100),M('한계돌파 격려금',300,'f',D26),Y('OPI',17,'e',J27,{max:50})],'OPI 재원이 이번부터 영업이익의 10%예요. 증권사 전망 2조 2,717억원의 10%를 2025년 급여 총액 1조 3,406억원으로 나누면 연봉의 17%쯤이에요. 사업부별 지급률은 아직 발표 전이에요. 격려금 중 주식으로 신청한 몫은 2027년 3월 말에 나와요.')},
+{id:'sdi',n:'삼성SDI',d:[['소형전지 외',100],['소형전지',75]].map(([n,b])=>({n,items:[...tai(75,b),Y('OPI',5,'e',J27,{max:50})],note:'지난번 OPI는 0%였지만 이번부터 재원이 영업이익의 10%예요. 증권사 전망 6,377억원의 10%를 2025년 급여 총액 1조 2,087억원으로 나누면 연봉의 5%쯤이에요. 사업부별 지급률은 아직 발표 전이에요.'}))},
+{id:'sbl',n:'삼성바이오로직스',d:one([M('임단협 타결금',200,'f','2026년 말~2027년 초'),Y('OPI',50,'l',J27,{max:50})],'12월 30일에 임단협이 타결돼 타결금 200%가 정해졌어요. OPI는 지난번 지급률이고, 이번에는 6.2% 오른 연봉으로 계산하니 위 연봉 칸에 오른 연봉을 넣어 주세요. 2026년 TAI 지급률은 확인하지 못해 뺐으니, 받은 금액을 ‘그 밖에 받은 성과급’에 넣어 주세요.')},
+{id:'shi',n:'삼성중공업',d:one([M('상반기 TAI',100,'f','2026년 7월'),M('하반기 TAI',50,'l',D26),M('한계돌파 격려금',200,'f',D26),W('임금협상 격려금',700,'f',P26),Y('OPI',12,'e',J27)],'OPI 재원이 이번부터 영업이익의 10%예요. 유진투자증권 전망 1조 3,490억원의 10%를 2025년 급여 총액 1조 1,156억원으로 나누면 연봉의 12%쯤이에요. 하반기 TAI는 확인하지 못해 2025년 하반기 50%를 넣었어요.')},
+{id:'hhi',n:'HD현대중공업',d:one([M('특별성과급',763,'f','2026년 12월 31일'),M('임단협 일시금',200,'f',P26),W('임단협 일시금 정액',1150,'f',P26),W('복지포인트',30,'f',P26,{k:'포인트'})],'763%는 12월 30일에 나온 비연봉제(생산직, 노조 가입 선임급 이하 사무직) 지급률이에요. 연봉제 직원은 2027년 2월에 따로 받아요.')},
+{id:'hde',n:'HD현대일렉트릭',d:one([M('성과금',1195,'l',D31),M('임단협 축하금',200,'f',D31),W('임단협 일시금',1050,'f',P26),W('상품권',100,'f',P26,{k:'포인트'})],'일시금과 200%는 11월 5일에 가결된 임단협 내용이에요. 성과금은 12월 31일에 나올 예정인데 지급률 보도가 아직 없어서 2025년 말 1,195%를 넣었어요. 사무직 책임급은 지난번에 1,000%가 상한이었어요.')},
+{id:'hsh',n:'HD현대삼호',d:one([M('성과금',900,'e','2026년 말~2027년 초'),M('임단협 격려금',200,'f',P26),W('임단협 격려금 정액',1050,'f',P26),W('상품권',100,'f',P26,{k:'포인트'})],'성과금 900%는 회사가 11월에 최소 이만큼은 될 거라고 예상한 값이에요. 상한은 1,000%로 알려져 있어요.')},
+{id:'has',n:'한화에어로스페이스',d:[['지상방산 (LS)',725],['유도무기 (PGM)',702.8],['MRO',510.6],['우주',507],['품질보증',497],['항공',494.8]].map(([n,p])=>({n,items:[M('BPI+VEI',p,'l','2027년 2월쯤'),W('목표 초과 정액',400,'l','2027년 2월쯤')],note:'2026년 2월 지급률이에요. 지상방산 영업이익이 3분기에 217억원까지 줄어서 이번에는 달라질 수 있어요.'}))},
+{id:'hoc',n:'한화오션',d:one([M('경영성과급',400,'l','2027년 2월쯤'),W('임단협 일시금',850,'f',P26)],'노사가 연말까지 성과급 기준을 새로 정하기로 했는데 결과가 아직 나오지 않았어요. 400%는 2026년 초 지급률이에요.')},
+{id:'pos',n:'포스코',d:one([W('목표달성 격려금',350,'f',P26),W('타결축하·노사화합장려금',220,'f',P26),W('지역사랑상품권',50,'f',P26,{k:'포인트'})],'2026년 11월 타결된 일시금만 넣었어요. 경영성과급은 일반 직원 지급률을 확인하지 못해 뺐으니, 받은 금액을 ‘그 밖에 받은 성과급’에 넣어 주세요.')},
+{id:'nav',n:'네이버',d:one([Y('특별 인센티브',16,'l',P26)],'2026년 5월에 보도된 A등급 기준이에요. 등급에 따라 달라요.')},
+{id:'kko',n:'카카오',d:one([Y('성과 보너스',9,'l',P26),W('특별격려금',300,'f',P26)],'9%는 최대치예요. 평가에 따라 달라요.')},
+{id:'shb',n:'신한은행',d:one([M('경영성과급 선지급',150,'f','2026년 12월 30일'),M('경영성과급 나머지',200,'f','2027년'),M('실적 추가분',170,'e','2027년 3월 결산 뒤'),W('우리사주',100,'f','2027년',{k:'주식'})],'350%는 12월 29일에 확정됐어요. 추가분 170%는 노조 추산이고 3월 결산 뒤에 정해져요. 은행은 연봉에서 기본급 비중이 커서 연봉의 20분의 1보다 실제 기본급이 많을 수 있으니, 월 기본급을 꼭 직접 넣어 주세요.')},
+{id:'nhb',n:'NH농협은행',d:one([M('특별성과급',200,'f','2026년 말~2027년 초'),W('특별성과급 정액',500,'f','2026년 말~2027년 초')],'12월 29일에 확정된 내용이에요. 은행은 연봉에서 기본급 비중이 커서 연봉의 20분의 1보다 실제 기본급이 많을 수 있으니, 월 기본급을 꼭 직접 넣어 주세요.')}
+];
+const SRC=[['연합뉴스, 삼성전자 DS 특별경영성과급 세부안 (10.7)','https://www.yna.co.kr/view/AKR20261007121700003'],['연합뉴스, 삼성전자·계열사 하반기 TAI (12.22)','https://www.yna.co.kr/view/AKR20261222074551003'],['연합뉴스, 삼성전자·계열사 상반기 TAI (7.6)','https://www.yna.co.kr/view/AKR20260706097951003'],['BonusCHIP, 특별경영성과급 재원과 배분','https://bonuschip.app/guides/samsung-special-bonus-structure'],['조선비즈, SK하이닉스 PS 추산과 영업이익 전망 (11.27)','https://biz.chosun.com/it-science/ict/2026/11/27/I5GZK5IABJH25HWJOJ2TYRWPNI'],['BonusCHIP, SK하이닉스 PS 재원과 지급률 환산','https://bonuschip.app/guides/sk-hynix-ps-formula'],['머니샐러리, SK하이닉스 PS 연도별 지급률','https://www.moneysalary.com/guides/sk-hynix-ps-history-2026-prospect'],['한국일보, 현대차 임협 타결 (9.1)','https://www.hankookilbo.com/news/article/A2026090107150002349'],['뉴스1·파이낸셜뉴스, 완성차 5사 임단협 비교 (9.1)','https://www.fnnews.com/news/202609011523300153'],['네이버 블로그 취알공, 현대차그룹 임단협 정리 (11.27)','https://m.blog.naver.com/cnldkfrhd/224494938993'],['철강금속신문, 현대제철 임단협 타결 (8.5)','https://www.snmnews.com/news/articleView.html?idxno=572945'],['연합뉴스, LG전자 사업본부별 성과급 (1.30)','https://www.yna.co.kr/view/AKR20260130146200003'],['BonusGHIP, 회사별 성과급 규칙과 원문 목록','https://bonuschip.app/ghip/company-bonus'],['연합뉴스, LG이노텍 성과급 (2.2)','https://www.yna.co.kr/view/AKR20260202113300003'],['이데일리, LG에너지솔루션 성과급 (2.4)','https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03922886645347240'],['뉴스웨이, 삼성전기·SDI 연말 성과급 (12.23)','https://www.newsway.co.kr/news/view?ud=2026122314132204043'],['마이데일리, 조선 3사 성과급 (12.24)','https://www.mydaily.co.kr/page/view/2026122410082291460'],['현대경제신문, 조선 3사 임금협상 (11.2)','http://www.finomy.com/news/articleView.html?idxno=265326'],['디지털데일리, HD현대중공업 763% (12.30)','https://www.ddaily.co.kr/page/view/2026123015594780071'],['연합뉴스, HD현대중공업 임단협 타결 (10.27)','https://www.yna.co.kr/view/AKR20261027171651057'],['머니샐러리, 대기업 성과급 지급률 기록','https://www.moneysalary.com/insights/bonus-payout-history-2026'],['부산일보, 포스코 임금협상 타결 (11.30)','https://www.busan.com/view/busan/view.php?code=2026113010404471926'],['수호세무회계, 2027년 4대보험 요율','https://suhotax.com/guide/four-insurance-rates-2027'],['시사오늘, SK하이닉스 2026년 영업이익 컨센서스 284.6조원 (12.30)','https://www.sisaon.co.kr/news/articleView.html?idxno=207379'],['비교계산, 삼성전자 DS 영업이익 376.2조원 추정','https://bigyocalc.com/reports/samsung-vs-skhynix-earnings-bonus-2026'],['인베스트조선, 삼성 MX OPI 감소 전망 (12.8)','https://www.investchosun.com/site/data/html_dir/2026/12/08/2026120880119.html'],['삼성전기 2025년 사업보고서, 급여 총액','https://www.samsungsem.com/resources/file/kr/ir/archive/25_Business_Report.pdf'],['삼성SDI 2025년 사업보고서, 급여 총액','http://samara.kr/disclosure/20260310002954'],['삼성중공업 2025년 사업보고서, 급여 총액','http://samara.kr/disclosure/20260312001037'],['프레스나인, 삼성중공업 2026년 영업이익 전망 (12.22)','https://www.press9.kr/news/articleView.html?idxno=90791'],['서울경제, 삼성바이오로직스 임단협 타결 (12.30)','https://www.sedaily.com/article/20132800'],['지디넷코리아, HD현대일렉트릭 임단협 합의안 (11.4)','https://zdnet.co.kr/view?no=20261104172723'],['한국일보, HD현대삼호 성과금 900% 이상 예상 (11.19)','https://www.hankookilbo.com/news/article/A2026111915330005992'],['자본시장뉴스, 한화오션 성과급 TF (10.30)','https://www.jabon.co.kr/news/articleView.html?idxno=8198'],['조선일보, 신한은행·NH농협은행 성과급 (12.30)','https://www.chosun.com/economy/stock-finance/2026/12/30/V2BK4CPSMVGOTPO2NEI6LDO6GE'],['연합뉴스, 삼성전자 PSU 지급 배수와 기준주가 (2025.10.14)','https://www.yna.co.kr/view/AKR20251014075953003'],['연합뉴스, 삼성 4개 계열사 PSU 확대 (12.15)','https://www.yna.co.kr/view/AKR20261215138000003'],['BonusCHIP, 삼성전자 OPI 주식 선택','https://bonuschip.app/guides/samsung-opi-stock-choice'],['BonusCHIP, SK하이닉스 PS 현금·주식 비중','https://bonuschip.app/guides/sk-hynix-ps-payment-structure'],['SR타임스, 성과급 퇴직연금(DC) (9.1)','http://www.srtimes.kr/news/articleView.html?idxno=211290'],['인베스트조선, 삼성전자 DC 미반영 (11.24)','https://www.investchosun.com/m/article.html?contid=2026112380135'],['국세청, 연금계좌 세액공제','https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875']];
+
+const $=q=>document.getElementById(q);
+const st={pay:8000,co:'sec',div:{},base:null,extra:0,fam:1,all:false,ov:{},o:{}};
+const PX={"sec":176500,"skh":1129000,"hmc":318500,"kia":108600,"mob":464000,"rot":74200,"stl":32450,"lge":169000,"lgi":357000,"les":365000,"lgd":7060,"lgc":287500,"lgu":14960,"sem":887000,"sdi":472000,"sbl":1588000,"shi":15910,"hhi":282000,"hde":574000,"has":750000,"hoc":53000,"nav":155300,"kko":31650};
+// 회사별 주식·연금 선택. chg=주가 변화 %, psu/rsu=주식 수, opi=OPI 주식 %, sk=PS 주식 %, dc=퇴직연금 %
+const O0={chg:0,psu:0,pb:0,opi:0,sk:50,prem:false,dc:0,yrs:20,rsu:0,irp:0,mon:12,px:null};
+const opt=c=>({...O0,...(st.o[c.id]||{})});
+const PSU={sec:{b:85385,y:2028,d:'2028년 10월 13일',q:[[200,'CL1~2 200주'],[300,'CL3~4 300주']]},sem:{y:2029,d:'2029년 12월쯤'},sdi:{y:2029,d:'2029년 12월쯤'}};
+const priceOf=(c,o)=>(o.px??PX[c.id]??0)*(1+o.chg/100);
+const psuX=r=>{r=Math.round(r*1e6)/1e6;return r<.2?0:r<.4?.5:r<.6?1:r<.8?1.3:r<1?1.7:2};
+function psuOf(c,o){const p=PSU[c.id];if(!p||!o.psu)return null;const b=p.b||o.pb||PX[c.id],now=priceOf(c,o),x=psuX(now/b-1),n=o.psu*x;return{b,now,x,n,up:now/b-1,amt:n*now/1e4,y:p.y}}
+// 퇴직소득세(지방세 포함), 만원
+function retire(R,n){if(R<=0)return 0;const y=n<=5?100*n:n<=10?500+200*(n-5):n<=20?1500+250*(n-10):4000+300*(n-20),h=Math.max(0,R-y)*12/n;
+ const d=h<=800?h:h<=7000?800+(h-800)*.6:h<=10000?4520+(h-7000)*.55:h<=30000?6170+(h-10000)*.45:15170+(h-30000)*.35,b=h-d,r=TB.find(x=>b<=x[0]);return Math.max(0,b*r[1]-r[2])/12*n*1.1}
+const TB=[[1400,.06,0],[5000,.15,126],[8800,.24,576],[15000,.35,1544],[30000,.38,1994],[50000,.40,2594],[100000,.42,3594],[Infinity,.45,6594]];
+const dcOk=x=>(x.k||'현금')==='현금'&&!/TAI|PI|임단협|격려금|타결|일시금|축하금/.test(x.n.replace('BPI',''))&&'my ps'.includes(x.t);
+const nf=(n,d=0)=>n.toLocaleString('ko-KR',{maximumFractionDigits:d});
+const won=m=>{m=Math.round(m);if(m<10000)return nf(m)+'만원';const e=Math.floor(m/10000),r=m%10000;return e+'억'+(r?' '+nf(r)+'만':'')+'원'};
+const num=s=>{const v=parseFloat(String(s).replace(/[^\d.]/g,''));return isFinite(v)?v:0};
+const divOf=c=>st.div[c.id]||0;
+const key=(c,d,i)=>c.id+'.'+d+'.'+i;
+
+// 삼성 DS 특별경영성과급: 조원 → 연봉 8,000만원 기준 1인 금액(만원)
+function special(op,w){if(op<200)return 0;const pool=op*.105*1e8;const common=pool*.4/78000,unit=pool*.6/(28000+30000*.7);return common+(w==='mem'?unit:w==='com'?unit*.7:0)}
+function amount(it,v,pay,base){switch(it.t){
+ case'm':return base*v/100;case'y':return pay*v/100;case'w':return v;case's':return v*it.p;
+ case'ps':return base*29.64*v/47.2063;case'sp':return special(v,it.w)*pay/8000}}
+function calc(c,d=divOf(c),plain){const o=plain?O0:opt(c),dv=c.d[d],base=!plain&&c.id===st.co&&st.base!=null?st.base:st.pay/20;
+ const items=dv.items.map((it,i)=>{const w=plain?null:st.ov[key(c,d,i)],v=w??it.v;
+  const x={...it,v,i,mine:w!=null,amt:amount(it,v,st.pay,base)*o.mon/12,sf:it.k==='주식'?1:0};
+  if(it.t==='ps')x.sf=o.sk/100;if(c.id==='sec'&&it.n==='OPI')x.sf=o.opi/100;return x});
+ const opi=items.find(x=>c.id==='sec'&&x.n==='OPI'),ps=items.find(x=>x.t==='ps');
+ if(opi&&o.opi)items.push({t:'x',n:'OPI 주식 선택 추가 15%',amt:opi.amt*o.opi/100*.15,sf:1,st:'e',how:`OPI의 ${o.opi}%를 주식으로`,when:J27});
+ if(ps&&o.sk>50&&o.prem)items.push({t:'x',n:'1년 보유 추가 현금 15%',amt:ps.amt*(o.sk-50)/100*.15,sf:0,st:'l',how:`더 고른 주식 ${o.sk-50}%에 대해`,when:'2028년 초'});
+ if(!plain&&c.id===st.co&&st.extra)items.push({t:'x',n:'그 밖에 받은 성과급',amt:st.extra,sf:0,mine:true,when:'직접 입력한 금액'});
+ items.forEach(x=>x.dc=c.id!=='sec'&&o.dc&&dcOk(x)?Math.min(x.amt*o.dc/100,x.amt*(1-x.sf)):0);
+ const sum=f=>items.reduce((a,x)=>a+f(x),0),gross=sum(x=>x.amt),dc=sum(x=>x.dc),A=levy(st.pay+gross-dc),B=levy(st.pay);
+ const irp=Math.min(Math.min(900,o.irp)*(st.pay+gross-dc<=5500?.165:.132),A.inc),t=A.sum-B.sum,bs=st.pay/12*o.yrs;
+ return{c,d,dv,o,items,gross,base,cut:t,dc,irp,inc:A.inc-B.inc,ins:A.ins-B.ins,net:gross-dc-t+irp,stock:sum(x=>x.amt*x.sf),
+  dcSave:dc?levy(st.pay+gross).sum-A.sum:0,dcTax:dc?retire(bs+dc,o.yrs)-retire(bs,o.yrs):0,psu:psuOf(c,o),rsu:o.rsu*priceOf(c,o)/1e4}}
+
+// 1년 총급여(만원)에 대한 세금과 보험료
+function levy(g){
+ const pen=Math.min(Math.max(g/12,41),659)*12*.05,hea=Math.min(g*.03595,471.579*12),lon=hea*.139,emp=g*.01;
+ const ded=Math.min(2000,g<=500?g*.7:g<=1500?350+(g-500)*.4:g<=4500?750+(g-1500)*.15:g<=10000?1200+(g-4500)*.05:1475+(g-10000)*.02);
+ const b=Math.max(0,g-ded-150*st.fam-pen-hea-lon-emp);
+ const r=TB.find(x=>b<=x[0]);const tax=b*r[1]-r[2];
+ let cr=tax<=130?tax*.55:71.5+(tax-130)*.3;
+ const cap=g<=3300?74:g<=7000?Math.max(66,74-(g-3300)*.008):g<=12000?Math.max(50,66-(g-7000)*.5):Math.max(20,50-(g-12000)*.5);
+ const inc=Math.max(0,tax-Math.min(cr,cap))*1.1;
+ return{inc,ins:pen+hea+lon+emp,sum:inc+pen+hea+lon+emp}}
+
+const paint=(id,html)=>{const e=$(id);if(e._h!==html){e._h=html;e.innerHTML=html}};
+const LAB={f:'확정',e:'예상',l:'지난번',u:'직접 입력'};
+function piles(all){
+ const list=st.all?all:all.filter((r,i)=>i<12||r.c.id===st.co),top=all[0].gross||1;
+ paint('piles',list.map(r=>{const weak=['u','l','e'].find(s=>r.items.some(x=>x.t!=='x'&&(x.mine?'u':x.st)===s))||'f';
+  return`<li><button class="pile" type="button" data-co="${r.c.id}" aria-pressed="${r.c.id===st.co}"><span class="who">${r.c.n}<small>${r.dv.n?r.dv.n+', ':''}${LAB[weak]}</small></span><span class="bars" aria-hidden="true"><span class="bar" style="width:${Math.round(r.gross/top*1000)/10}%"></span></span><span class="much"><small>월급 ${nf(r.gross/(st.pay/12),1)}달치</small>${won(r.gross)}</span></button></li>`}).join(''));
+ $('more').textContent=st.all?'12곳만 보기':`${all.length}곳 모두 보기`;
+ $('rankLead').textContent='2026년에 받은 돈과 2027년 초에 받을 돈을 더한 세전 1년치예요. 막대 길이는 금액에 비례해요. PSU처럼 몇 년 뒤에 받는 주식은 넣지 않았어요.'+(st.base!=null||st.extra?' 직접 넣은 기본급과 추가 금액은 지금 고른 회사에만 반영했어요.':'');
+}
+const rateText=(it,r)=>{const inp=(u,lab)=>`<span class="rate"><input type="text" inputmode="decimal" data-i="${it.i}" value="${nf(it.v,1)}" aria-label="${it.n} ${lab}"><em>${u}</em></span>`;
+ return{m:()=>inp('% × 월 기본급','지급률'),y:()=>inp('% × 연봉','지급률'),w:()=>inp('만원','금액'),
+ s:()=>inp(`주 × ${nf(it.p*10000)}원`,'주식 수'),
+ ps:()=>inp('조원 영업이익','영업이익 가정')+`<small>지급률로 바꾸면 월 기본급의 ${nf(2964*it.v/47.2063)}%</small>`,
+ sp:()=>inp('조원 DS 영업이익','영업이익 가정')+`<small>${it.v<200?'200조원이 안 되면 지급되지 않아요':'영업이익의 10.5%가 재원이에요'}</small>`,
+ x:()=>`<small>${it.how||'왼쪽에서 입력한 금액'}</small>`}[it.t]()};
+
+function detail(r,keep){
+ $('name').textContent=r.c.n+(r.dv.n?' '+r.dv.n:'');
+ $('picked').innerHTML=`세전 <b>${won(r.gross)}</b> 세후 <b>${won(r.net)}</b>`;$('gross').textContent=won(r.gross);$('net').textContent=won(r.net);
+ const kinds={};r.items.forEach(x=>{const put=(k,v)=>kinds[k]=(kinds[k]||0)+v;if(x.k==='포인트')put('포인트',x.amt);else{put('주식',x.amt*x.sf);put('현금',x.amt*(1-x.sf)-x.dc);put('퇴직연금',x.dc)}});
+ const parts=['현금','주식','퇴직연금','포인트'].filter(k=>kinds[k]>=.5).map(k=>`${k==='포인트'?'포인트·상품권':k} ${won(kinds[k])}`);
+ $('gist').textContent=r.gross>=.5?`연봉의 ${nf(r.gross/st.pay*100)}%, 월급 ${nf(r.gross/(st.pay/12),1)}달치예요.`+(parts.length>1?` 세전으로 ${parts.join(', ')}.`:''):'이 조건에서는 성과급이 없어요.';
+ if(!keep)$('rows').innerHTML=r.items.map(it=>`<tr><th scope="row">${it.n} <span class="st ${it.mine?'u':it.st}" data-st="${it.i}">${it.mine?'직접 입력':LAB[it.st]}</span></th><td class="how">${rateText(it,r)}</td><td class="won" data-won="${it.i}">${won(it.amt)}</td></tr>`).join('');
+ else r.items.forEach(it=>{const w=$('rows').querySelector(`[data-won="${it.i}"]`),s=$('rows').querySelector(`[data-st="${it.i}"]`);if(w)w.textContent=won(it.amt);if(s&&it.t!=='x'){s.className='st '+(it.mine?'u':it.st);s.textContent=it.mine?'직접 입력':LAB[it.st]}
+  const sm=$('rows').querySelector(`input[data-i="${it.i}"]`)?.closest('td').querySelector('small');if(sm&&(it.t==='ps'||it.t==='sp')){const d=document.createElement('div');d.innerHTML=rateText(it,r);sm.textContent=d.querySelector('small').textContent}});
+ const row=(n,v)=>`<tr><th scope="row">${n}</th><td></td><td class="won">${v}</td></tr>`;
+ $('foot').innerHTML=row('소득세·지방소득세','−'+won(r.inc))+row('4대보험','−'+won(r.ins))+(r.dc?row('퇴직연금에 적립','−'+won(r.dc)):'')+(r.irp?row('IRP·연금저축 세액공제','+'+won(r.irp)):'')+row('손에 남는 금액',won(r.net));
+ $('reset').hidden=!r.items.some(x=>x.mine&&x.t!=='x');
+ const sp=r.items.find(x=>x.t==='sp'&&x.amt);
+ $('heads').innerHTML=`<p>${r.dv.note}</p>`+(sp?`<p>이 주식은 받을 때 소득세로 49.5%(약 ${won(sp.amt*.495)})를 먼저 떼요. 실제 세율이 그보다 낮으면 2028년 초 연말정산 때 차액을 돌려받아요. 위의 세후 금액은 정산까지 끝난 뒤 기준이에요.</p>`:'');
+ const g=[];const put=(w,n,v)=>{if(v<.5)return;let e=g.find(x=>x.w===w);if(!e)g.push(e={w,n:[],v:0});e.n.push(n);e.v+=v};
+ r.items.forEach(x=>{if(x.t==='ps'){const s=r.o.sk,c=x.amt*(100-s)/100-x.dc;if(c>.5)put(x.when,`PS 현금 ${nf(c/x.amt*100)}%`,c);put(x.when,`PS 주식 ${s-20}%`,x.amt*(s-20)/100);put('2028년 초','PS 주식 10%',x.amt*.1);put('2029년 초','PS 주식 10%',x.amt*.1)}else put(x.when,x.n,x.amt-x.dc)});
+ if(r.psu&&r.psu.n)for(let i=0;i<3;i++)put(`${r.psu.y+i}년 ${r.c.id==='sec'?10:12}월쯤`,`PSU ${nf(r.psu.n/3)}주 (예상)`,r.psu.amt/3);
+ put('퇴직할 때','퇴직연금 적립분 (세전)',r.dc);
+ const ord=w=>w===P26?2026.5:w.startsWith('직접')||w.startsWith('퇴직')?9999:(+w.slice(0,4)||2027)+(+(w.match(/년 (\d+)/)||[0,1])[1])/13;
+ g.sort((x,y)=>ord(x.w)-ord(y.w));
+ $('when').innerHTML=g.map(e=>`<li><b>${e.w}</b><span>${e.n.join(', ')}</span><span class="v">${won(e.v)}</span></li>`).join('')||'<li><b>받을 금액이 없어요</b></li>';
+ optDraw(r);
+}
+// ---------- 주식·연금 옵션
+const seg=(n,L,cur,lab)=>`<div class="seg" role="group" aria-label="${lab}">${L.map(([v,t])=>`<button type="button" data-o="${n}" data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join('')}</div>`;
+const inp=(n,v,t,u,ph='')=>`<label>${t} <input type="text" inputmode="numeric" data-o="${n}" value="${v?nf(v):''}" placeholder="${ph||0}">${u}</label>`;
+const line=(id,h,p,ctl)=>`<div class="opt"><div><h3>${h}</h3><p>${p}</p></div><div>${ctl}</div><div class="out" id="${id}" aria-live="polite"></div></div>`;
+function optBuild(c){const o=opt(c),p=PSU[c.id],H=[],pc=[10,20,30,40,50];
+ H.push(line('oPx','주가','받은 주식과 PSU가 주가에 따라 얼마가 되는지 볼 수 있어요.',`<div class="line">${inp('px',o.px??PX[c.id],'지금','원','주가 입력')}</div><div class="line"><input type="range" data-o="chg" min="-60" max="100" step="5" value="${o.chg}" aria-label="주가 변화"></div>`));
+ if(p)H.push(line('oPsu','PSU (주가 연동 주식)',p.q?'2025년 10월에 약정한 직원만 해당돼요. '+p.d+' 주가가 기준 85,385원보다 얼마나 올랐는지로 정하고, 3년에 나눠 받아요.':'2026년 12월에 새로 생겼어요. 직급별 주식 수와 기준주가가 공개되지 않아서 약정서에 적힌 숫자를 넣어야 해요.',p.q?seg('psu',[[0,'안 넣기'],...p.q],o.psu,'PSU 약정 주식 수'):`<div class="line">${inp('psu',o.psu,'약정 주식','주')}</div><div class="line">${inp('pb',o.pb||PX[c.id],'기준주가','원')}</div>`));
+ if(c.id==='sec')H.push(line('oOpi','OPI를 주식으로 받기','고른 금액의 15%를 주식으로 더 받고, 1년 동안 팔 수 없어요. 이번 신청 조건은 사내 공지를 확인하세요.',seg('opi',[[0,'0%'],...pc.map(x=>[x,x+'%'])],o.opi,'OPI 주식 비율')));
+ if(c.id==='skh')H.push(line('oSk','PS 주식 비중','기본이 50%이고 100%까지 늘릴 수 있어요. 1년 보유 15%는 지난번 조건이라 이번에도 주는지는 확인되지 않았어요.',seg('sk',[50,60,70,80,90,100].map(x=>[x,x+'%']),o.sk,'PS 주식 비중')+`<div class="line"><label><input type="checkbox" data-o="prem" ${o.prem?'checked':''}> 더 고른 몫에 15% 추가 현금 넣기</label></div>`));
+ H.push(line('oRsu','RSU·스톡그랜트',{kko:'카카오는 1인당 500만원 규모의 RSU가 보도됐어요. 받은 주식 수를 넣으세요.',nav:'네이버는 스톡그랜트와 RSU를 운영해요. 받은 주식 수를 넣으세요.',has:'한화는 팀장급부터 RSU를 줘요. 받은 주식 수를 넣으세요.',hoc:'한화오션은 일반 직원까지 RSU를 넓히고 있어요. 받은 주식 수를 넣으세요.'}[c.id]||'회사에서 따로 받기로 한 주식이 있으면 넣으세요.',`<div class="line">${inp('rsu',o.rsu,'받을 주식','주')}</div>`));
+ H.push(c.id==='sec'?line('oDc','성과급 퇴직연금(DC)','삼성전자는 2026년 합의안에 이 제도가 들어가지 않아 고를 수 없어요.',''):line('oDc','성과급 퇴직연금(DC)',c.id==='skh'?'근속에 따라 10~50%를 적립해요. 올해 세금을 줄이는 대신 퇴직할 때까지 찾기 어려워요.':'회사 퇴직연금 규약에 성과급 적립이 있을 때만 쓸 수 있어요. 올해 세금을 줄이는 대신 퇴직할 때까지 찾기 어려워요.',seg('dc',[0,10,20,30,50].map(x=>[x,x?x+'%':'안 넣기']),o.dc,'퇴직연금 적립 비율')+`<div class="line">${inp('yrs',o.yrs,'퇴직 때 근속','년')}</div>`));
+ H.push(line('oIrp','IRP·연금저축','성과급을 받아서 직접 넣는 돈이에요. 1년에 900만원까지 세금을 돌려받아요. 연금저축만으로는 600만원까지예요.',`<div class="line">${inp('irp',o.irp,'넣을 돈','만원')}</div>`));
+ H.push(line('oMon','2026년에 일한 기간','중간에 입사했거나 휴직했다면 개월 수를 고르세요. 모든 항목을 개월 수만큼 줄여요. 실제 기준은 회사마다 달라요.',`<div class="line"><select data-o="mon" aria-label="일한 개월 수" style="width:120px">${[...Array(12)].map((_,i)=>`<option value="${12-i}" ${o.mon===12-i?'selected':''}>${12-i}개월</option>`).join('')}</select></div>`));
+ $('opts').innerHTML=H.join('');$('opts')._k=c.id}
+function optDraw(r){const c=r.c,o=r.o;if($('opts')._k!==c.id)optBuild(c);
+ const out=(id,b,s='')=>{if($(id))$(id).innerHTML=`<b>${b}</b>${s?`<small>${s}</small>`:''}`},P=priceOf(c,o),q=r.psu;
+ out('oPx',P?nf(P)+'원':'주가를 넣어 주세요',(o.chg?`지금보다 ${o.chg>0?'+':''}${o.chg}%`:'지금 주가')+(r.stock>=.5?`<br>성과급 주식 ${won(r.stock)}${o.chg?' → '+won(r.stock*(1+o.chg/100)):''}`:''));
+ out('oPsu',q?won(q.amt):'넣지 않음',q?(q.x?`기준보다 ${q.up>=0?'+':''}${nf(q.up*100)}%, ${q.x}배<br>${nf(q.n)}주를 ${q.y}~${q.y+2}년에 나눠 받아요`:`기준보다 ${q.up>=0?'+':''}${nf(q.up*100)}%라서 0주예요`):'');
+ const bn=n=>r.items.find(x=>x.n.startsWith(n));
+ if(c.id==='sec')out('oOpi',o.opi?'+'+won(bn('OPI 주식')?.amt||0):'넣지 않음',o.opi?`주식 ${won((bn('OPI')?.amt||0)*o.opi/100)}에 더해지는 금액`:'');
+ if(c.id==='skh'){const ps=r.items.find(x=>x.t==='ps'),b=bn('1년 보유');out('oSk',`주식 ${won(ps.amt*o.sk/100)}`,`현금 ${won(ps.amt*(100-o.sk)/100-r.dc)}${b?'<br>추가 현금 +'+won(b.amt):''}`)}
+ out('oRsu',r.rsu?won(r.rsu):'넣지 않음',r.rsu?`${nf(o.rsu)}주 × ${nf(P)}원`:o.rsu?'주가를 넣어 주세요':'');
+ if(c.id==='sec')$('oDc').innerHTML='';else out('oDc',r.dc?(r.dcSave>=r.dcTax?won(r.dcSave-r.dcTax)+' 이득':won(r.dcTax-r.dcSave)+' 손해'):'넣지 않음',r.dc?`${won(r.dc)} 적립<br>지금 세금·보험료 −${won(r.dcSave)}<br>퇴직할 때 세금 ${won(r.dcTax)}`:o.dc?'적립할 현금 성과급이 없어요':'');
+ out('oIrp',r.irp?'+'+won(r.irp):'넣지 않음',r.irp?'연말정산 때 돌려받는 금액':'');
+ out('oMon',o.mon+'개월',o.mon<12?'전체의 '+nf(o.mon/12*100)+'%':'');
+ const L=(q?q.amt:0)+r.rsu;$('sumline').hidden=!L;$('sumline').innerHTML=L?`위 성과급 ${won(r.gross)}과 별도로, 몇 년에 걸쳐 받을 주식이 세전 <b>${won(L)}</b> 있어요. 이 주식은 실제로 받는 해에 세금을 내요.`:''}
+const setO=(n,v)=>{(st.o[st.co]??={})[n]=v;draw()};
+// ---------- 두 회사 비교
+const du=[{co:'sec',div:0,pay:8000},{co:'skh',div:0,pay:8000}];
+function duelBuild(){$('duo').innerHTML=du.map((x,i)=>{const c=CO.find(y=>y.id===x.co);return`<section><h2>${i?'비교할 회사':'지금 회사'}</h2><label class="field"><span>회사</span><select data-du="${i}" data-f="co">${[...CO].sort((a,b)=>a.n.localeCompare(b.n,'ko')).map(y=>`<option value="${y.id}" ${y.id===x.co?'selected':''}>${y.n}</option>`).join('')}</select></label>${c.d.length>1?`<label class="field"><span>사업부</span><select data-du="${i}" data-f="div">${c.d.map((d,j)=>`<option value="${j}" ${j===x.div?'selected':''}>${d.n}</option>`).join('')}</select></label>`:''}<label class="field"><span>연봉</span><div class="box"><input type="text" inputmode="numeric" data-du="${i}" data-f="pay" value="${nf(x.pay)}"><em>만원</em></div></label></section>`}).join('');duelDraw()}
+function duelDraw(){const keep=st.pay,R=du.map(x=>{st.pay=x.pay;const c=CO.find(y=>y.id===x.co),r=calc(c,x.div,true),all=x.pay+r.gross;return{n:c.n+(r.dv.n?' '+r.dv.n:''),pay:x.pay,g:r.gross,all,net:all-levy(all).sum,un:r.items.some(y=>y.st!=='f')}});st.pay=keep;
+ const [a,b]=R,df=b.net-a.net,row=(n,f,k)=>`<tr class="${k||''}"><th scope="row">${n}</th><td>${won(f(a))}</td><td>${won(f(b))}</td></tr>`;
+ $('vs').innerHTML=`<table class="vs"><thead><tr><th></th><th>${a.n}</th><th>${b.n}</th></tr></thead><tbody>${row('연봉',x=>x.pay)}${row('성과급 (세전)',x=>x.g)}${row('합계 (세전)',x=>x.all)}${row('세금·보험료 뺀 뒤',x=>x.net,'key')}</tbody></table><p class="verdict">${Math.abs(df)<1?'두 곳이 거의 같아요.':`${df>0?b.n:a.n} 쪽이 1년에 ${won(Math.abs(df))} 더 많아요.`}</p>${R.some(x=>x.un)?'<p class="gist">아직 발표되지 않은 지급률이 섞여 있어요. 회사별 비교에서 고친 숫자와 PSU·연금 선택은 여기에 반영하지 않아요.</p>':''}`;save()}
+// ---------- 저장
+const KEY='bonus-calc-2026-12-30';let ready=false,mode='list';
+function save(){if(!ready)return;try{localStorage.setItem(KEY,JSON.stringify({st,du,mode}))}catch{}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(!s||!CO.some(c=>c.id===s.st.co))return;Object.assign(st,s.st);s.du.forEach((x,i)=>Object.assign(du[i],x));mode=s.mode}catch{}}
+function setMode(m){mode=m;document.body.className=m;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));if(m==='calc'){$('cFam').value=st.fam;calcDraw()}else if(m==='duel')duelBuild();else{$('pay').value=nf(st.pay);$('payRange').value=st.pay;draw()}save()}
+function fillDiv(){const c=CO.find(x=>x.id===st.co);$('co').value=st.co;$('divField').hidden=c.d.length<2;$('div').innerHTML=c.d.map((d,i)=>`<option value="${i}">${d.n}</option>`).join('');$('div').value=divOf(c)}
+function draw(keep){
+ const all=CO.map(c=>calc(c)).sort((a,b)=>b.gross-a.gross),me=all.find(r=>r.c.id===st.co);
+ piles(all);detail(me,keep);
+ if(document.activeElement!==$('base'))$('base').value=nf(st.base??st.pay/20,1);
+ $('baseHint').textContent=st.base==null?'연봉의 20분의 1로 잡았어요. 급여명세서의 기본급을 넣으면 더 정확해요.':'직접 넣은 금액이에요. 칸을 비우면 연봉의 20분의 1로 돌아가요.';
+ save();
+}
+function choose(id){if(id!==st.co){st.co=id;st.base=null;st.extra=0;$('extra').value='0'}fillDiv();draw()}
+
+$('co').innerHTML=[...CO].sort((a,b)=>a.n.localeCompare(b.n,'ko')).map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+$('src').innerHTML=SRC.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('');
+const setPay=v=>{st.pay=Math.min(100000,Math.max(100,v));draw()};
+$('pay').oninput=e=>{const v=num(e.target.value);if(v>=1000){$('payRange').value=v;setPay(v)}};
+$('pay').onfocus=e=>e.target.select();
+$('pay').onblur=e=>{let v=num(e.target.value);if(v<1000)v=st.pay;setPay(v);e.target.value=nf(st.pay)};
+$('payRange').oninput=e=>{$('pay').value=nf(+e.target.value);setPay(+e.target.value)};
+$('co').onchange=e=>choose(e.target.value);
+$('more').onclick=()=>{st.all=!st.all;draw(true)};
+
+$('opts').onclick=e=>{const b=e.target.closest('button[data-o]');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));setO(b.dataset.o,+b.dataset.v)};
+$('opts').oninput=e=>{const n=e.target.dataset.o;if(!n)return;if(n==='prem')return setO(n,e.target.checked);let v=n==='chg'?+e.target.value:num(e.target.value);if(n==='yrs')v=Math.min(50,Math.max(1,Math.round(v)||20));if(n==='irp')v=Math.min(900,v);if(n==='px')v=v||null;setO(n,v)};
+$('opts').addEventListener('focusout',e=>{const n=e.target.dataset.o,c=CO.find(x=>x.id===st.co),o=opt(c);if(['px','psu','pb','rsu','irp','yrs'].includes(n)&&e.target.tagName==='INPUT'){const v=n==='px'?o.px??PX[c.id]:n==='pb'?o.pb||PX[c.id]:o[n];e.target.value=v?nf(v):''}});
+$('duo').oninput=e=>{const x=du[e.target.dataset.du],f=e.target.dataset.f;if(!x)return;if(f==='pay'){const v=num(e.target.value);if(v>=1000){x.pay=Math.min(100000,v);duelDraw()}}else if(f==='co'){x.co=e.target.value;x.div=0;duelBuild();$('duo').querySelector(`[data-du="${e.target.dataset.du}"][data-f=co]`).focus()}else{x.div=+e.target.value;duelDraw()}};
+$('copy').onclick=async e=>{const b=e.currentTarget,r=calc(CO.find(x=>x.id===st.co)),t=[`${$('name').textContent} 성과급 (연봉 ${nf(st.pay)}만원)`,...r.items.map(x=>`- ${x.n}: ${won(x.amt)}${x.st&&x.st!=='f'&&!x.mine?' ('+LAB[x.st]+')':''}`),`세전 ${won(r.gross)}, 세후 ${won(r.net)}`,...(r.dc?[`퇴직연금 적립 ${won(r.dc)}`]:[]),...(r.psu?[`PSU ${nf(r.psu.n)}주, 세전 ${won(r.psu.amt)} (${r.psu.y}~${r.psu.y+2}년)`]:[]),...(r.rsu?[`RSU 세전 ${won(r.rsu)}`]:[])].join('\n');
+ let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const a=document.createElement('textarea');a.value=t;a.style='position:fixed;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'복사했어요':'여기서는 복사가 막혀 있어요';setTimeout(()=>b.textContent='결과 글로 복사',1800)};
+$('wipe').onclick=()=>{Object.assign(st,{pay:8000,co:'sec',div:{},base:null,extra:0,fam:1,all:false,ov:{},o:{}});$('extra').value='0';$('fam').value=1;$('pay').value=nf(8000);$('payRange').value=8000;$('opts')._k='';fillDiv();draw()};
+$('div').onchange=e=>{st.div[st.co]=+e.target.value;draw()};
+$('base').oninput=e=>{const v=num(e.target.value);st.base=v||null;draw(true)};
+$('base').onblur=()=>draw(true);
+$('extra').oninput=e=>{st.extra=num(e.target.value);draw()};
+$('fam').onchange=e=>{st.fam=+e.target.value;draw()};
+$('rows').oninput=e=>{const i=e.target.dataset.i;if(i==null)return;const c=CO.find(x=>x.id===st.co),d=divOf(c),it=c.d[d].items[i];let v=num(e.target.value);if(it.max)v=Math.min(v,it.max);const k=key(c,d,i);if(v===it.v)delete st.ov[k];else st.ov[k]=v;draw(true)};
+$('rows').addEventListener('focusout',e=>{if(e.target.dataset.i!=null){const c=CO.find(x=>x.id===st.co),d=divOf(c),i=e.target.dataset.i;e.target.value=nf(st.ov[key(c,d,i)]??c.d[d].items[i].v,1)}});
+$('reset').onclick=()=>{const p=st.co+'.'+divOf(CO.find(x=>x.id===st.co))+'.';Object.keys(st.ov).forEach(k=>k.startsWith(p)&&delete st.ov[k]);draw()};
+$('piles').onclick=e=>{const b=e.target.closest('[data-co]');if(!b)return;const id=b.dataset.co;choose(id);$('piles').querySelector(`[data-co="${id}"]`)?.focus({preventScroll:true})};
+// 직접 계산
+const cs={kind:'m',rate:{m:500,y:50},typed:false,base:null,plus:0};
+function calcDraw(){
+ const pay=st.pay,b=cs.base??pay/20,rt=cs.rate[cs.kind],m=cs.kind==='m',unit=m?b:pay;
+ const net=g=>g-(levy(pay+g).sum-levy(pay).sum),g=unit*rt/100+cs.plus;
+ $('cFormula').textContent=`${m?'월 기본급':'연봉'} ${nf(unit,1)}만원 × ${nf(rt,2)}%${cs.plus?` + ${nf(cs.plus)}만원`:''}`;
+ $('cGross').textContent=won(g);$('cNet').textContent=won(net(g));
+ $('cGist').textContent=`연봉의 ${nf(g/pay*100,1)}%, 월급 ${nf(g/(pay/12),1)}달치예요.`;
+ const o=(m?pay:b)*rt/100+cs.plus;
+ paint('cAlt',`같은 ${nf(rt,2)}%라도 ${m?'연봉':'월 기본급'} 기준이면 세전 ${won(o)}이에요. <button type="button" id="cSwap">${m?'연봉':'월 기본급'} 기준으로 바꾸기</button>`);
+ const L=[...new Set([...(m?[100,200,300,400,500,750,1000]:[5,10,20,30,40,50]),rt])].filter(x=>x>0).sort((x,y)=>x-y);
+ paint('cQuick',L.map(x=>{const v=unit*x/100+cs.plus;return`<tr class="${x===rt?'on':''}"><th scope="row">${nf(x,2)}%</th><td>${won(v)}</td><td>${won(net(v))}</td></tr>`}).join(''));
+ $('cBaseField').hidden=!m;
+ $('cBaseHint').textContent=cs.base==null?'연봉의 20분의 1로 잡았어요. 급여명세서의 기본급을 넣으면 더 정확해요.':'직접 넣은 금액이에요. 칸을 비우면 연봉의 20분의 1로 돌아가요.';
+ for(const [id,v,d] of [['cPay',pay,0],['cRate',rt,2],['cBase',b,1]])if(document.activeElement!==$(id))$(id).value=nf(v,d);
+}
+function kind(v){if(cs.typed)cs.rate[v]=cs.rate[cs.kind];cs.kind=v;document.querySelectorAll('[name=kind]').forEach(r=>r.checked=r.value===v);calcDraw()}
+const chipsOf=()=>{const c=CO.find(x=>x.id===cs.co);if(!c)return[];return c.d[cs.div||0].items.flatMap(it=>it.t==='m'||it.t==='y'?[{n:it.n,k:it.t,v:it.v,st:it.st}]:it.t==='ps'?[{n:it.n,k:'m',v:Math.round(2964*it.v/47.2063),st:it.st}]:it.t==='w'?[{n:it.n,k:'w',v:it.v,st:it.st}]:it.t==='s'?[{n:it.n,k:'w',v:Math.round(it.v*it.p),st:it.st}]:[])};
+function chipDraw(){const L=chipsOf();$('chips').innerHTML=L.map((x,i)=>`<button type="button" data-chip="${i}" aria-pressed="${x.k==='w'?cs.on.has(i):cs.pick===i}">${x.n} ${x.k==='w'?'+'+nf(x.v)+'만원':(x.k==='m'?'월 기본급의 ':'연봉의 ')+nf(x.v,1)+'%'} (${LAB[x.st]})</button>`).join('')+(L.filter(x=>x.k!=='w').length>1?'<small>%는 한 번에 하나씩 계산해요. 모두 더한 금액은 회사별 비교에 있어요.</small>':'')}
+function chipSet(i){const L=chipsOf(),x=L[i];if(!x)return;if(x.k==='w'){cs.on.has(i)?cs.on.delete(i):cs.on.add(i);cs.plus=[...cs.on].reduce((a,j)=>a+L[j].v,0);$('cPlus').value=nf(cs.plus)}else{cs.pick=i;cs.typed=false;cs.rate[x.k]=x.v;kind(x.k)}chipDraw();calcDraw()}
+function calcCo(){const c=CO.find(x=>x.id===cs.co);cs.pick=null;cs.on=new Set;cs.plus=0;$('cPlus').value='0';$('cDivField').hidden=!c||c.d.length<2;
+ if(c){$('cDiv').innerHTML=c.d.map((d,i)=>`<option value="${i}">${d.n}</option>`).join('');$('cDiv').value=cs.div;const L=chipsOf(),val=x=>x.k==='m'?st.pay/20*x.v:x.k==='y'?st.pay*x.v:-1;
+  let best=-1;L.forEach((x,i)=>{if(x.k!=='w'&&(best<0||val(x)>val(L[best])))best=i});if(best>=0)chipSet(best);else cs.rate[cs.kind]=0;L.forEach((x,i)=>{if(x.k==='w')chipSet(i)})}
+ chipDraw();calcDraw()}
+cs.on=new Set;cs.co='';cs.div=0;cs.pick=null;
+$('cCo').innerHTML='<option value="">고르지 않음</option>'+[...CO].sort((a,b)=>a.n.localeCompare(b.n,'ko')).map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+$('cCo').onchange=e=>{cs.co=e.target.value;cs.div=0;calcCo()};$('cDiv').onchange=e=>{cs.div=+e.target.value;calcCo()};
+$('chips').onclick=e=>{const b=e.target.closest('[data-chip]');if(b)chipSet(+b.dataset.chip)};
+$('cPay').oninput=e=>{const v=num(e.target.value);if(v>=100){st.pay=Math.min(100000,v);calcDraw()}};
+$('cRate').oninput=e=>{cs.typed=true;cs.pick=null;chipDraw();cs.rate[cs.kind]=Math.min(100000,num(e.target.value));calcDraw()};
+$('cBase').oninput=e=>{cs.base=num(e.target.value)||null;calcDraw()};
+$('cPlus').oninput=e=>{cs.plus=num(e.target.value);cs.on.clear();chipDraw();calcDraw()};
+$('cFam').onchange=e=>{st.fam=+e.target.value;$('fam').value=st.fam;calcDraw()};
+['cPay','cRate','cBase'].forEach(id=>{$(id).onfocus=e=>e.target.select();$(id).addEventListener('blur',()=>setTimeout(calcDraw))});
+document.querySelectorAll('[name=kind]').forEach(r=>r.onchange=()=>kind(r.value));
+$('cAlt').onclick=e=>{if(e.target.id==='cSwap')kind(cs.kind==='m'?'y':'m')};
+const go=id=>$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+$('goDetail').onclick=()=>go('name');$('goOpts').onclick=()=>go('optsH');
+document.querySelector('.tabs').onclick=e=>{const m=e.target.dataset.mode;if(m)setMode(m)};
+load();ready=true;$('extra').value=nf(st.extra);$('fam').value=st.fam;$('pay').value=nf(st.pay);$('payRange').value=st.pay;
+fillDiv();draw();if(mode!=='list')setMode(mode);
+</script>
+</body>
+</html>
