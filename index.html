@@ -29,6 +29,8 @@ button,input,select{font:inherit;color:inherit}
 h1{font:600 clamp(24px,3.4vw,36px)/1.35 var(--sign);margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .22em}
 h1 input{font:inherit;width:4.1em;text-align:center;border:0;border-bottom:2px solid var(--ink);background:var(--wash);border-radius:6px 6px 0 0;padding:0 .1em;-moz-appearance:textfield}
 input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.payhint{margin:10px 0 0;font-size:15px;color:var(--soft)}.payhint b{font-weight:600;color:var(--ink)}
+.field span .st{display:inline-block;margin:0 0 0 6px;vertical-align:1px}
 .tune{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-top:16px}
 .tune input[type=range]{width:min(340px,100%);accent-color:var(--ink);height:28px}
 .tune label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
@@ -163,9 +165,11 @@ a{color:#1d4fa8}
     <div class="tabs" role="group" aria-label="계산 방식"><button type="button" data-mode="list" aria-pressed="true">내 성과급</button><button type="button" data-mode="rank" aria-pressed="false">회사별 순위</button><button type="button" data-mode="duel" aria-pressed="false">두 회사 비교</button><button type="button" data-mode="calc" aria-pressed="false">직접 계산</button></div>
     <div class="only-calc">
       <h1><span>연봉</span><input id="cPay" type="text" inputmode="numeric" aria-label="연봉, 만원 단위"><span>만원에 지급률</span><input id="cRate" class="pct" type="text" inputmode="decimal" aria-label="지급률, 퍼센트"><span>%면 얼마?</span></h1>
+      <p class="payhint">성과급을 뺀 <b>계약연봉</b>을 넣으세요. 원천징수 금액에는 지난 성과급이 섞여 있어요.</p>
       <fieldset class="kind" aria-label="지급률 기준"><label><input type="radio" name="kind" value="m" checked> 월 기본급의 몇 % (현대차, LG, HD현대, 하이닉스 PS)</label><label><input type="radio" name="kind" value="y"> 연봉의 몇 % (삼성 OPI)</label></fieldset>
     </div>
     <h1 class="only-pay"><span>연봉</span><input id="pay" type="text" inputmode="numeric" aria-label="연봉, 만원 단위" value="8,000"><span>만원이면 성과급은 얼마?</span></h1>
+    <p class="payhint only-pay">성과급을 뺀 <b>계약연봉</b>을 넣으세요. 원천징수 금액에는 지난 성과급이 섞여 있어요.</p>
     <div class="tune only-pay">
       <input id="payRange" type="range" min="3000" max="20000" step="100" value="8000" aria-label="연봉 조절">
     </div>
@@ -180,7 +184,7 @@ a{color:#1d4fa8}
       <div class="chips" id="chips" role="group" aria-label="이 회사 지급률"></div>
     </div>
     <noscript><p class="nojs">지금 여신 미리보기에서는 계산 기능이 꺼져 있어서 회사를 고를 수 없어요. 파일을 Safari나 크롬으로 열어 주세요.</p></noscript>
-    <div class="only-duel"><h1>연봉과 성과급을 합치면 어디가 더 많을까?</h1><div class="duo" id="duo"></div></div>
+    <div class="only-duel"><h1>연봉과 성과급을 합치면 어디가 더 많을까?</h1><p class="payhint">성과급을 뺀 <b>계약연봉</b>을 넣으세요. 원천징수 금액에는 지난 성과급이 섞여 있어요.</p><div class="duo" id="duo"></div></div>
   </div>
   <div class="wrap only-rank">
     <p class="lead" style="margin:18px 0 0">회사를 누르면 계산 내역이 열려요.</p>
@@ -208,7 +212,7 @@ a{color:#1d4fa8}
   <div class="only-list">
   <div class="desk">
     <section class="pick" aria-label="내 조건">
-      <label class="field"><span>월 기본급</span><div class="box"><input id="base" type="text" inputmode="decimal"><em>만원</em></div>
+      <label class="field"><span>월 기본급<span class="st e" id="baseTag">어림값</span></span><div class="box"><input id="base" type="text" inputmode="decimal"><em>만원</em></div>
         <small id="baseHint"></small></label>
       <label class="field"><span>그 밖에 받은 성과급</span><div class="box"><input id="extra" type="text" inputmode="numeric" value="0"><em>만원</em></div>
         <small>개인 고과 가산금, 특별 격려금처럼 목록에 없는 돈</small></label>
@@ -242,7 +246,7 @@ a{color:#1d4fa8}
     <li><span class="st u">직접 입력</span> 내가 고친 값</li>
   </ul></details>
   <details><summary>이렇게 계산했어요</summary><ul>
-    <li>월 기본급은 연봉의 20분의 1로 잡았어요. 삼성과 SK하이닉스 보도에서 쓰는 환산 방식이고, 다른 회사는 실제와 다를 수 있으니 급여명세서의 기본급을 넣으면 더 정확해요.</li>
+    <li>월 기본급은 연봉의 20분의 1로 잡았어요. SK하이닉스와 LG전자 보도, 삼성전자 성과급 계산에서 쓰는 환산 방식이에요. 다른 회사는 기준을 확인하지 못해 ‘어림값’으로 표시했어요. 급여명세서의 기본급을 직접 넣으면 정확해요.</li>
     <li>SK하이닉스 PS는 2025년 실적분 지급률 2,964%(영업이익 47.2조원)를 기준으로 영업이익에 비례해 늘렸어요. 인원과 기준급 총액이 그대로라고 본 값이에요.</li>
     <li>삼성전자 DS 특별경영성과급은 영업이익의 10.5%를 재원으로 두고 40%는 DS 7만 8천 명에게 똑같이, 60%는 메모리 2만 8천 명과 공통 조직 3만 명에게 1 대 0.7로 나눴어요. 언론이 쓴 인원 가정이고, 연봉 8,000만원을 평균으로 놓고 연봉에 비례시킨 건 이 계산기의 가정이에요. 영업이익이 200조원보다 적으면 0원이에요.</li>
     <li>삼성전기, 삼성SDI, 삼성중공업 OPI는 증권사가 본 2026년 영업이익의 10%를 2025년 급여 총액으로 나눈 비율이에요. 모두 연봉에 비례해 똑같이 받는다고 본 값이라 사업부별로는 달라져요.</li>
@@ -359,7 +363,7 @@ function piles(all){
  paint('piles',all.map(r=>{const weak=['u','l','e'].find(s=>r.items.some(x=>x.t!=='x'&&(x.mine?'u':x.st)===s))||'f';
   return`<li><button class="pile" type="button" data-co="${r.c.id}" aria-pressed="${r.c.id===st.co}"><span class="who">${r.c.n}<small>${r.dv.n?r.dv.n+', ':''}${LAB[weak]}</small></span><span class="bars" aria-hidden="true"><span class="bar" style="width:${Math.round(r.gross/top*1000)/10}%"></span></span><span class="much"><small>월급 ${nf(r.gross/(st.pay/12),1)}달치</small>${won(r.gross)}</span></button></li>`}).join(''));
  $('goRank').textContent=`${all.length}곳 중 ${all.findIndex(r=>r.c.id===st.co)+1}위, 순위 보기`;
- $('rankLead').textContent='2026년에 받은 돈과 2027년 초에 받을 돈을 더한 세전 1년치예요. 막대 길이는 금액에 비례해요. PSU처럼 몇 년 뒤에 받는 주식은 넣지 않았어요.'+(st.base!=null||st.extra?' 직접 넣은 기본급과 추가 금액은 지금 고른 회사에만 반영했어요.':'');
+ $('rankLead').textContent='2026년에 받은 돈과 2027년 초에 받을 돈을 더한 세전 1년치예요. 막대 길이는 금액에 비례해요. PSU처럼 몇 년 뒤에 받는 주식은 넣지 않았어요. 월 기본급은 모두 연봉의 20분의 1로 잡았고, 삼성전자·SK하이닉스·LG전자가 아닌 곳은 어림값이에요.'+(st.base!=null||st.extra?' 직접 넣은 기본급과 추가 금액은 지금 고른 회사에만 반영했어요.':'');
 }
 const rateText=(it,r)=>{const inp=(u,lab)=>`<span class="rate"><input type="text" inputmode="decimal" data-i="${it.i}" value="${nf(it.v,1)}" aria-label="${it.n} ${lab}"><em>${u}</em></span>`;
  return{m:()=>inp('% × 월 기본급','지급률'),y:()=>inp('% × 연봉','지급률'),w:()=>inp('만원','금액'),
@@ -423,18 +427,21 @@ const du=[{co:'sec',div:0,pay:8000},{co:'skh',div:0,pay:8000}];
 function duelBuild(){$('duo').innerHTML=du.map((x,i)=>{const c=CO.find(y=>y.id===x.co);return`<section><h2>${i?'비교할 회사':'지금 회사'}</h2><label class="field"><span>회사</span><select data-du="${i}" data-f="co">${[...CO].sort((a,b)=>a.n.localeCompare(b.n,'ko')).map(y=>`<option value="${y.id}" ${y.id===x.co?'selected':''}>${y.n}</option>`).join('')}</select></label>${c.d.length>1?`<label class="field"><span>사업부</span><select data-du="${i}" data-f="div">${c.d.map((d,j)=>`<option value="${j}" ${j===x.div?'selected':''}>${d.n}</option>`).join('')}</select></label>`:''}<label class="field"><span>연봉</span><div class="box"><input type="text" inputmode="numeric" data-du="${i}" data-f="pay" value="${nf(x.pay)}"><em>만원</em></div></label></section>`}).join('');duelDraw()}
 function duelDraw(){const keep=st.pay,R=du.map(x=>{st.pay=x.pay;const c=CO.find(y=>y.id===x.co),r=calc(c,x.div,true),all=x.pay+r.gross;return{n:c.n+(r.dv.n?' '+r.dv.n:''),pay:x.pay,g:r.gross,all,net:all-levy(all).sum,un:r.items.some(y=>y.st!=='f')}});st.pay=keep;
  const [a,b]=R,df=b.net-a.net,row=(n,f,k)=>`<tr class="${k||''}"><th scope="row">${n}</th><td>${won(f(a))}</td><td>${won(f(b))}</td></tr>`;
- $('vs').innerHTML=`<table class="vs"><thead><tr><th></th><th>${a.n}</th><th>${b.n}</th></tr></thead><tbody>${row('연봉',x=>x.pay)}${row('성과급 (세전)',x=>x.g)}${row('합계 (세전)',x=>x.all)}${row('세금·보험료 뺀 뒤',x=>x.net,'key')}</tbody></table><p class="verdict">${Math.abs(df)<1?'두 곳이 거의 같아요.':`${df>0?b.n:a.n} 쪽이 1년에 ${won(Math.abs(df))} 더 많아요.`}</p>${R.some(x=>x.un)?'<p class="gist">아직 발표되지 않은 지급률이 섞여 있어요. 내 성과급에서 고친 숫자와 PSU·연금 선택은 여기에 반영하지 않아요.</p>':''}`;save()}
+ $('vs').innerHTML=`<table class="vs"><thead><tr><th></th><th>${a.n}</th><th>${b.n}</th></tr></thead><tbody>${row('연봉',x=>x.pay)}${row('성과급 (세전)',x=>x.g)}${row('합계 (세전)',x=>x.all)}${row('세금·보험료 뺀 뒤',x=>x.net,'key')}</tbody></table><p class="verdict">${Math.abs(df)<1?'두 곳이 거의 같아요.':`${df>0?b.n:a.n} 쪽이 1년에 ${won(Math.abs(df))} 더 많아요.`}</p>${R.some(x=>x.un)?'<p class="gist">아직 발표되지 않은 지급률이 섞여 있어요. 내 성과급에서 고친 숫자와 PSU·연금 선택은 여기에 반영하지 않아요. 월 기본급은 연봉의 20분의 1로 잡았어요.</p>':''}`;save()}
 // ---------- 저장
 const KEY='bonus-calc-2026-12-30';let ready=false,mode='list';
 function save(){if(!ready)return;try{localStorage.setItem(KEY,JSON.stringify({st,du,mode}))}catch{}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(!s||!CO.some(c=>c.id===s.st.co))return;Object.assign(st,s.st);s.du.forEach((x,i)=>Object.assign(du[i],x));mode=s.mode}catch{}}
 function setMode(m){mode=m;document.body.className=m;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));if(m==='calc'){$('cFam').value=st.fam;calcDraw()}else if(m==='duel')duelBuild();else{$('pay').value=nf(st.pay);$('payRange').value=st.pay;draw()}save()}
 function fillDiv(){const c=CO.find(x=>x.id===st.co);$('co').value=st.co;$('divField').hidden=c.d.length<2;$('div').innerHTML=c.d.map((d,i)=>`<option value="${i}">${d.n}</option>`).join('');$('div').value=divOf(c)}
+// 연봉÷20이 보도로 확인된 회사만 KNOWN, 나머지는 어림값으로 표시
+const KNOWN=['sec','skh','lge'],usesBase=r=>r.items.some(x=>x.t==='m'||x.t==='ps'),guess=r=>usesBase(r)&&!KNOWN.includes(r.c.id);
 function draw(keep){
  const all=CO.map(c=>calc(c)).sort((a,b)=>b.gross-a.gross),me=all.find(r=>r.c.id===st.co);
  piles(all);detail(me,keep);
  if(document.activeElement!==$('base'))$('base').value=nf(st.base??st.pay/20,1);
- $('baseHint').textContent=st.base==null?'연봉의 20분의 1로 잡았어요. 급여명세서의 기본급을 넣으면 더 정확해요.':'직접 넣은 금액이에요. 칸을 비우면 연봉의 20분의 1로 돌아가요.';
+ $('baseTag').hidden=st.base!=null||!guess(me);
+ $('baseHint').textContent=st.base!=null?'직접 넣은 금액이에요. 칸을 비우면 연봉의 20분의 1로 돌아가요.':!usesBase(me)?'이 회사 성과급은 월 기본급으로 계산하지 않아요.':(guess(me)?'이 회사 기준을 확인하지 못해 연봉의 20분의 1로 잡았어요. 급여명세서의 기본급을 직접 넣으면 정확해요.':'연봉의 20분의 1로 잡았어요. 급여명세서의 기본급을 넣으면 더 정확해요.')+(me.c.id==='hde'?' 선임 이하는 고정수당까지 더한 금액을 넣으세요.':'');
  save();
 }
 function choose(id){if(id!==st.co){st.co=id;st.base=null;st.extra=0;$('extra').value='0'}fillDiv();draw()}
