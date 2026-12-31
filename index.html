@@ -33,7 +33,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .tune input[type=range]{width:min(340px,100%);accent-color:var(--ink);height:28px}
 .tune label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
 .tune input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
-.piles{list-style:none;margin:26px 0 0;padding:0}
+.piles{list-style:none;margin:14px 0 0;padding:0}
 .piles li{border-top:1px solid var(--line)}
 .pile{appearance:none;border:0;background:none;width:100%;padding:11px 14px;display:grid;grid-template-columns:270px minmax(0,1fr) 210px;gap:4px 24px;align-items:center;text-align:left;cursor:pointer}
 .pile:hover{background:#f6f8fb}
@@ -49,8 +49,8 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .under button{border:1px solid #8795b0;background:none;border-radius:6px;min-height:44px;padding:6px 16px;cursor:pointer;font-weight:600}
 .under button:hover{background:var(--wash)}
 .choose{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-top:20px}
-.choose .field{width:210px}
-.choose p{margin:0;line-height:46px;font-size:18px}.choose p b{white-space:nowrap}.choose p b{font:600 27px/1 var(--sign);margin:0 8px 0 4px}.choose p b:last-child{color:#a32a14}
+.choose .field{width:185px}
+.choose p{margin:0;line-height:46px;font-size:18px}.choose p b{white-space:nowrap}.choose p b{font:600 27px/1 var(--sign);margin:0 8px 0 4px}.choose p span{white-space:nowrap}.choose p span:last-child b{color:#a32a14}
 .choose>button,.chips button{border:1px solid #8795b0;background:none;border-radius:6px;min-height:46px;padding:6px 14px;cursor:pointer;font-weight:600}
 .choose>button:hover,.chips button:hover{background:var(--wash)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips small{width:100%;font-size:14px}.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -58,7 +58,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .tabs{display:flex;gap:24px;margin-bottom:26px;border-bottom:1px solid var(--line)}
 .tabs button{border:0;border-bottom:3px solid transparent;background:none;padding:10px 2px;min-height:46px;cursor:pointer;font-weight:500;color:var(--soft);margin-bottom:-1px}
 .tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--ink)}
-body:not(.list) .only-list,body:not(.calc) .only-calc,body:not(.duel) .only-duel{display:none!important}
+body:not(.list) .only-list,body:not(.rank) .only-rank,body:not(.list):not(.rank) .only-pay,body:not(.calc) .only-calc,body:not(.duel) .only-duel{display:none!important}
 .calc .sky{padding-bottom:30px}
 h1 input.pct{width:3.3em}
 .kind{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 0;padding:0;border:0}
@@ -148,6 +148,7 @@ a{color:#1d4fa8}
  .when li{grid-template-columns:1fr auto}.opt{grid-template-columns:1fr!important;gap:10px!important}.opt .out{text-align:left!important}.duo{grid-template-columns:1fr!important}.when li b{grid-column:1/-1}
 }
 @media(max-width:560px){
+ .tabs{gap:0;justify-content:space-between}.tabs button{font-size:15px}
  .choose .field{width:100%}.choose p{line-height:1.7}
  .slip thead{display:none}.slip tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:12px 0}
  .slip td,.slip th{border:0;padding:0}.slip .how{grid-row:2;grid-column:1/-1;padding-top:8px}
@@ -159,19 +160,19 @@ a{color:#1d4fa8}
 <body class="list">
 <header class="sky">
   <div class="wrap">
-    <div class="tabs" role="group" aria-label="계산 방식"><button type="button" data-mode="list" aria-pressed="true">회사별 비교</button><button type="button" data-mode="calc" aria-pressed="false">직접 계산</button><button type="button" data-mode="duel" aria-pressed="false">두 회사 비교</button></div>
+    <div class="tabs" role="group" aria-label="계산 방식"><button type="button" data-mode="list" aria-pressed="true">내 성과급</button><button type="button" data-mode="rank" aria-pressed="false">회사별 순위</button><button type="button" data-mode="duel" aria-pressed="false">두 회사 비교</button><button type="button" data-mode="calc" aria-pressed="false">직접 계산</button></div>
     <div class="only-calc">
       <h1><span>연봉</span><input id="cPay" type="text" inputmode="numeric" aria-label="연봉, 만원 단위"><span>만원에 지급률</span><input id="cRate" class="pct" type="text" inputmode="decimal" aria-label="지급률, 퍼센트"><span>%면 얼마?</span></h1>
       <fieldset class="kind" aria-label="지급률 기준"><label><input type="radio" name="kind" value="m" checked> 월 기본급의 몇 % (현대차, LG, HD현대, 하이닉스 PS)</label><label><input type="radio" name="kind" value="y"> 연봉의 몇 % (삼성 OPI)</label></fieldset>
     </div>
-    <h1 class="only-list"><span>연봉</span><input id="pay" type="text" inputmode="numeric" aria-label="연봉, 만원 단위" value="8,000"><span>만원이면 성과급은 얼마?</span></h1>
-    <div class="tune only-list">
+    <h1 class="only-pay"><span>연봉</span><input id="pay" type="text" inputmode="numeric" aria-label="연봉, 만원 단위" value="8,000"><span>만원이면 성과급은 얼마?</span></h1>
+    <div class="tune only-pay">
       <input id="payRange" type="range" min="3000" max="20000" step="100" value="8000" aria-label="연봉 조절">
     </div>
     <div class="choose only-list">
       <label class="field"><span>회사</span><select id="co"></select></label>
       <label class="field" id="divField"><span>사업부</span><select id="div"></select></label>
-      <p id="picked" aria-live="polite"></p><button type="button" id="goDetail">계산 내역</button><button type="button" id="goOpts">PSU·연금 넣기</button>
+      <p id="picked" aria-live="polite"></p><button type="button" id="goRank"></button><button type="button" id="goOpts">PSU·연금 넣기</button>
     </div>
     <div class="choose only-calc">
       <label class="field"><span>회사 지급률 불러오기</span><select id="cCo"></select></label>
@@ -181,9 +182,10 @@ a{color:#1d4fa8}
     <noscript><p class="nojs">지금 여신 미리보기에서는 계산 기능이 꺼져 있어서 회사를 고를 수 없어요. 파일을 Safari나 크롬으로 열어 주세요.</p></noscript>
     <div class="only-duel"><h1>연봉과 성과급을 합치면 어디가 더 많을까?</h1><div class="duo" id="duo"></div></div>
   </div>
-  <div class="wrap only-list">
+  <div class="wrap only-rank">
+    <p class="lead" style="margin:18px 0 0">회사를 누르면 계산 내역이 열려요.</p>
     <ul class="piles" id="piles" aria-label="회사별 성과급, 많은 순"></ul>
-    <div class="under"><button type="button" id="more"></button><p id="rankLead"></p></div>
+    <div class="under"><p id="rankLead"></p></div>
   </div>
 </header>
 
@@ -215,10 +217,6 @@ a{color:#1d4fa8}
 
     <section aria-label="계산 결과">
       <h2 class="name" id="name" style="margin:0"></h2>
-      <div class="total" aria-live="polite">
-        <p><span>세전</span><strong id="gross"></strong></p>
-        <p class="net"><span>세금·보험료 뺀 뒤</span><strong id="net"></strong></p>
-      </div>
       <p class="gist" id="gist"></p>
       <table class="slip"><thead><tr><th>항목</th><th>지급률은 고칠 수 있어요</th><th class="won">세전 금액</th></tr></thead>
         <tbody id="rows"></tbody><tfoot id="foot"></tfoot></table>
@@ -357,10 +355,10 @@ function levy(g){
 const paint=(id,html)=>{const e=$(id);if(e._h!==html){e._h=html;e.innerHTML=html}};
 const LAB={f:'확정',e:'예상',l:'지난번',u:'직접 입력'};
 function piles(all){
- const list=st.all?all:all.filter((r,i)=>i<12||r.c.id===st.co),top=all[0].gross||1;
- paint('piles',list.map(r=>{const weak=['u','l','e'].find(s=>r.items.some(x=>x.t!=='x'&&(x.mine?'u':x.st)===s))||'f';
+ const top=all[0].gross||1;
+ paint('piles',all.map(r=>{const weak=['u','l','e'].find(s=>r.items.some(x=>x.t!=='x'&&(x.mine?'u':x.st)===s))||'f';
   return`<li><button class="pile" type="button" data-co="${r.c.id}" aria-pressed="${r.c.id===st.co}"><span class="who">${r.c.n}<small>${r.dv.n?r.dv.n+', ':''}${LAB[weak]}</small></span><span class="bars" aria-hidden="true"><span class="bar" style="width:${Math.round(r.gross/top*1000)/10}%"></span></span><span class="much"><small>월급 ${nf(r.gross/(st.pay/12),1)}달치</small>${won(r.gross)}</span></button></li>`}).join(''));
- $('more').textContent=st.all?'12곳만 보기':`${all.length}곳 모두 보기`;
+ $('goRank').textContent=`${all.length}곳 중 ${all.findIndex(r=>r.c.id===st.co)+1}위, 순위 보기`;
  $('rankLead').textContent='2026년에 받은 돈과 2027년 초에 받을 돈을 더한 세전 1년치예요. 막대 길이는 금액에 비례해요. PSU처럼 몇 년 뒤에 받는 주식은 넣지 않았어요.'+(st.base!=null||st.extra?' 직접 넣은 기본급과 추가 금액은 지금 고른 회사에만 반영했어요.':'');
 }
 const rateText=(it,r)=>{const inp=(u,lab)=>`<span class="rate"><input type="text" inputmode="decimal" data-i="${it.i}" value="${nf(it.v,1)}" aria-label="${it.n} ${lab}"><em>${u}</em></span>`;
@@ -372,7 +370,7 @@ const rateText=(it,r)=>{const inp=(u,lab)=>`<span class="rate"><input type="text
 
 function detail(r,keep){
  $('name').textContent=r.c.n+(r.dv.n?' '+r.dv.n:'');
- $('picked').innerHTML=`세전 <b>${won(r.gross)}</b> 세후 <b>${won(r.net)}</b>`;$('gross').textContent=won(r.gross);$('net').textContent=won(r.net);
+ $('picked').innerHTML=`<span>세전 <b>${won(r.gross)}</b></span> <span>세후 <b>${won(r.net)}</b></span>`;
  const kinds={};r.items.forEach(x=>{const put=(k,v)=>kinds[k]=(kinds[k]||0)+v;if(x.k==='포인트')put('포인트',x.amt);else{put('주식',x.amt*x.sf);put('현금',x.amt*(1-x.sf)-x.dc);put('퇴직연금',x.dc)}});
  const parts=['현금','주식','퇴직연금','포인트'].filter(k=>kinds[k]>=.5).map(k=>`${k==='포인트'?'포인트·상품권':k} ${won(kinds[k])}`);
  $('gist').textContent=r.gross>=.5?`연봉의 ${nf(r.gross/st.pay*100)}%, 월급 ${nf(r.gross/(st.pay/12),1)}달치예요.`+(parts.length>1?` 세전으로 ${parts.join(', ')}.`:''):'이 조건에서는 성과급이 없어요.';
@@ -425,7 +423,7 @@ const du=[{co:'sec',div:0,pay:8000},{co:'skh',div:0,pay:8000}];
 function duelBuild(){$('duo').innerHTML=du.map((x,i)=>{const c=CO.find(y=>y.id===x.co);return`<section><h2>${i?'비교할 회사':'지금 회사'}</h2><label class="field"><span>회사</span><select data-du="${i}" data-f="co">${[...CO].sort((a,b)=>a.n.localeCompare(b.n,'ko')).map(y=>`<option value="${y.id}" ${y.id===x.co?'selected':''}>${y.n}</option>`).join('')}</select></label>${c.d.length>1?`<label class="field"><span>사업부</span><select data-du="${i}" data-f="div">${c.d.map((d,j)=>`<option value="${j}" ${j===x.div?'selected':''}>${d.n}</option>`).join('')}</select></label>`:''}<label class="field"><span>연봉</span><div class="box"><input type="text" inputmode="numeric" data-du="${i}" data-f="pay" value="${nf(x.pay)}"><em>만원</em></div></label></section>`}).join('');duelDraw()}
 function duelDraw(){const keep=st.pay,R=du.map(x=>{st.pay=x.pay;const c=CO.find(y=>y.id===x.co),r=calc(c,x.div,true),all=x.pay+r.gross;return{n:c.n+(r.dv.n?' '+r.dv.n:''),pay:x.pay,g:r.gross,all,net:all-levy(all).sum,un:r.items.some(y=>y.st!=='f')}});st.pay=keep;
  const [a,b]=R,df=b.net-a.net,row=(n,f,k)=>`<tr class="${k||''}"><th scope="row">${n}</th><td>${won(f(a))}</td><td>${won(f(b))}</td></tr>`;
- $('vs').innerHTML=`<table class="vs"><thead><tr><th></th><th>${a.n}</th><th>${b.n}</th></tr></thead><tbody>${row('연봉',x=>x.pay)}${row('성과급 (세전)',x=>x.g)}${row('합계 (세전)',x=>x.all)}${row('세금·보험료 뺀 뒤',x=>x.net,'key')}</tbody></table><p class="verdict">${Math.abs(df)<1?'두 곳이 거의 같아요.':`${df>0?b.n:a.n} 쪽이 1년에 ${won(Math.abs(df))} 더 많아요.`}</p>${R.some(x=>x.un)?'<p class="gist">아직 발표되지 않은 지급률이 섞여 있어요. 회사별 비교에서 고친 숫자와 PSU·연금 선택은 여기에 반영하지 않아요.</p>':''}`;save()}
+ $('vs').innerHTML=`<table class="vs"><thead><tr><th></th><th>${a.n}</th><th>${b.n}</th></tr></thead><tbody>${row('연봉',x=>x.pay)}${row('성과급 (세전)',x=>x.g)}${row('합계 (세전)',x=>x.all)}${row('세금·보험료 뺀 뒤',x=>x.net,'key')}</tbody></table><p class="verdict">${Math.abs(df)<1?'두 곳이 거의 같아요.':`${df>0?b.n:a.n} 쪽이 1년에 ${won(Math.abs(df))} 더 많아요.`}</p>${R.some(x=>x.un)?'<p class="gist">아직 발표되지 않은 지급률이 섞여 있어요. 내 성과급에서 고친 숫자와 PSU·연금 선택은 여기에 반영하지 않아요.</p>':''}`;save()}
 // ---------- 저장
 const KEY='bonus-calc-2026-12-30';let ready=false,mode='list';
 function save(){if(!ready)return;try{localStorage.setItem(KEY,JSON.stringify({st,du,mode}))}catch{}}
@@ -449,7 +447,6 @@ $('pay').onfocus=e=>e.target.select();
 $('pay').onblur=e=>{let v=num(e.target.value);if(v<1000)v=st.pay;setPay(v);e.target.value=nf(st.pay)};
 $('payRange').oninput=e=>{$('pay').value=nf(+e.target.value);setPay(+e.target.value)};
 $('co').onchange=e=>choose(e.target.value);
-$('more').onclick=()=>{st.all=!st.all;draw(true)};
 
 $('opts').onclick=e=>{const b=e.target.closest('button[data-o]');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));setO(b.dataset.o,+b.dataset.v)};
 $('opts').oninput=e=>{const n=e.target.dataset.o;if(!n)return;if(n==='prem')return setO(n,e.target.checked);let v=n==='chg'?+e.target.value:num(e.target.value);if(n==='yrs')v=Math.min(50,Math.max(1,Math.round(v)||20));if(n==='irp')v=Math.min(900,v);if(n==='px')v=v||null;setO(n,v)};
@@ -466,7 +463,7 @@ $('fam').onchange=e=>{st.fam=+e.target.value;draw()};
 $('rows').oninput=e=>{const i=e.target.dataset.i;if(i==null)return;const c=CO.find(x=>x.id===st.co),d=divOf(c),it=c.d[d].items[i];let v=num(e.target.value);if(it.max)v=Math.min(v,it.max);const k=key(c,d,i);if(v===it.v)delete st.ov[k];else st.ov[k]=v;draw(true)};
 $('rows').addEventListener('focusout',e=>{if(e.target.dataset.i!=null){const c=CO.find(x=>x.id===st.co),d=divOf(c),i=e.target.dataset.i;e.target.value=nf(st.ov[key(c,d,i)]??c.d[d].items[i].v,1)}});
 $('reset').onclick=()=>{const p=st.co+'.'+divOf(CO.find(x=>x.id===st.co))+'.';Object.keys(st.ov).forEach(k=>k.startsWith(p)&&delete st.ov[k]);draw()};
-$('piles').onclick=e=>{const b=e.target.closest('[data-co]');if(!b)return;const id=b.dataset.co;choose(id);$('piles').querySelector(`[data-co="${id}"]`)?.focus({preventScroll:true})};
+$('piles').onclick=e=>{const b=e.target.closest('[data-co]');if(!b)return;const id=b.dataset.co;choose(id);open_('list');$('co').focus({preventScroll:true})};
 // 직접 계산
 const cs={kind:'m',rate:{m:500,y:50},typed:false,base:null,plus:0};
 function calcDraw(){
@@ -485,7 +482,7 @@ function calcDraw(){
 }
 function kind(v){if(cs.typed)cs.rate[v]=cs.rate[cs.kind];cs.kind=v;document.querySelectorAll('[name=kind]').forEach(r=>r.checked=r.value===v);calcDraw()}
 const chipsOf=()=>{const c=CO.find(x=>x.id===cs.co);if(!c)return[];return c.d[cs.div||0].items.flatMap(it=>it.t==='m'||it.t==='y'?[{n:it.n,k:it.t,v:it.v,st:it.st}]:it.t==='ps'?[{n:it.n,k:'m',v:Math.round(2964*it.v/47.2063),st:it.st}]:it.t==='w'?[{n:it.n,k:'w',v:it.v,st:it.st}]:it.t==='s'?[{n:it.n,k:'w',v:Math.round(it.v*it.p),st:it.st}]:[])};
-function chipDraw(){const L=chipsOf();$('chips').innerHTML=L.map((x,i)=>`<button type="button" data-chip="${i}" aria-pressed="${x.k==='w'?cs.on.has(i):cs.pick===i}">${x.n} ${x.k==='w'?'+'+nf(x.v)+'만원':(x.k==='m'?'월 기본급의 ':'연봉의 ')+nf(x.v,1)+'%'} (${LAB[x.st]})</button>`).join('')+(L.filter(x=>x.k!=='w').length>1?'<small>%는 한 번에 하나씩 계산해요. 모두 더한 금액은 회사별 비교에 있어요.</small>':'')}
+function chipDraw(){const L=chipsOf();$('chips').innerHTML=L.map((x,i)=>`<button type="button" data-chip="${i}" aria-pressed="${x.k==='w'?cs.on.has(i):cs.pick===i}">${x.n} ${x.k==='w'?'+'+nf(x.v)+'만원':(x.k==='m'?'월 기본급의 ':'연봉의 ')+nf(x.v,1)+'%'} (${LAB[x.st]})</button>`).join('')+(L.filter(x=>x.k!=='w').length>1?'<small>%는 한 번에 하나씩 계산해요. 모두 더한 금액은 내 성과급 탭에 있어요.</small>':'')}
 function chipSet(i){const L=chipsOf(),x=L[i];if(!x)return;if(x.k==='w'){cs.on.has(i)?cs.on.delete(i):cs.on.add(i);cs.plus=[...cs.on].reduce((a,j)=>a+L[j].v,0);$('cPlus').value=nf(cs.plus)}else{cs.pick=i;cs.typed=false;cs.rate[x.k]=x.v;kind(x.k)}chipDraw();calcDraw()}
 function calcCo(){const c=CO.find(x=>x.id===cs.co);cs.pick=null;cs.on=new Set;cs.plus=0;$('cPlus').value='0';$('cDivField').hidden=!c||c.d.length<2;
  if(c){$('cDiv').innerHTML=c.d.map((d,i)=>`<option value="${i}">${d.n}</option>`).join('');$('cDiv').value=cs.div;const L=chipsOf(),val=x=>x.k==='m'?st.pay/20*x.v:x.k==='y'?st.pay*x.v:-1;
@@ -504,10 +501,14 @@ $('cFam').onchange=e=>{st.fam=+e.target.value;$('fam').value=st.fam;calcDraw()};
 document.querySelectorAll('[name=kind]').forEach(r=>r.onchange=()=>kind(r.value));
 $('cAlt').onclick=e=>{if(e.target.id==='cSwap')kind(cs.kind==='m'?'y':'m')};
 const go=id=>$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
-$('goDetail').onclick=()=>go('name');$('goOpts').onclick=()=>go('optsH');
-document.querySelector('.tabs').onclick=e=>{const m=e.target.dataset.mode;if(m)setMode(m)};
+$('goRank').onclick=()=>open_('rank');$('goOpts').onclick=()=>go('optsH');
+// 탭을 옮겨도 뒤로 가기가 되게 주소 끝에 탭 이름을 붙인다
+const MODES=['list','rank','duel','calc'],fromHash=()=>MODES.find(m=>'#'+m===location.hash);
+function open_(m){if(m===mode)return;history.pushState(null,'','#'+m);setMode(m);scrollTo(0,0)}
+addEventListener('popstate',()=>{setMode(fromHash()||first);scrollTo(0,0)});
+document.querySelector('.tabs').onclick=e=>{const m=e.target.dataset.mode;if(m)open_(m)};
 load();ready=true;$('extra').value=nf(st.extra);$('fam').value=st.fam;$('pay').value=nf(st.pay);$('payRange').value=st.pay;
-fillDiv();draw();if(mode!=='list')setMode(mode);
+const first=fromHash()||(MODES.includes(mode)?mode:'list');fillDiv();draw();if(first!=='list')setMode(first);
 </script>
 </body>
 </html>
